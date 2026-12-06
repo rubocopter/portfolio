@@ -46,3 +46,7 @@ La marca tipográfica se mantiene en `assets/oni-mark.svg` y `assets/favicon.svg
 ### Orden de lectura de Science Adventure
 
 Las fichas de `science-adventure` requieren `seriesOrder`, una posición única en el orden recomendado de las novelas principales: 1 CHAOS;HEAD NOAH, 2 STEINS;GATE, 3 ROBOTICS;NOTES ELITE, 4 CHAOS;CHILD, 5 STEINS;GATE 0, 6 ROBOTICS;NOTES DaSH, 7 ANONYMOUS;CODE. Se conserva la posición original aunque no exista una traducción en el catálogo. Referencia: https://www.kirikiribasara.com/what-is-sciadv/ y https://sciadvseri.es/entries/.
+
+## Composición editorial
+
+La portada utiliza un proyecto principal, accesos a disciplinas, proyectos destacados y una selección de publicaciones. Las fichas incluyen navegación por contenidos y proyectos relacionados calculados desde el catálogo. Las portadas mantienen las imágenes locales sin recortar; cuando no existe una imagen se usa un bloque tipográfico. CHAOS;CHILD utiliza temporalmente una captura de diálogo. No se añaden recursos de terceros ni dependencias de navegador.
