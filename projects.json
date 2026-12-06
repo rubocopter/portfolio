@@ -1,0 +1,544 @@
+[
+  {
+    "repo": "call_of_juarez_vr",
+    "featured": true,
+    "group": "vr",
+    "title": "Call of Juarez VR",
+    "version": "v1.0.0",
+    "image": "assets/CoJ-VR.png",
+    "tech": "SteamVR · PC",
+    "es": "El western de 2006 en realidad virtual estereoscópica, con manos rastreadas e interacción física.",
+    "en": "The 2006 western in stereoscopic VR, with tracked hands and physical interaction.",
+    "detail": {
+      "asset": "CoJ-VR-1.0.0-windows-x64.zip",
+      "es": {
+        "features": [
+          "Estéreo nativo, seguimiento de cabeza y manos, movimiento físico y opciones de giro.",
+          "Interacciones adaptadas a VR, recarga manual opcional, HUD y menús adaptados.",
+          "Instalador con selección de resolución, actualización, diagnóstico y recuperación."
+        ],
+        "requirements": "Windows 10/11 x64, Call of Juarez (2006), SteamVR, visor PCVR y modo Direct3D 9.",
+        "steps": [
+          "Ejecuta el juego original una vez en D3D9, guarda una copia de tus partidas y ciérralo.",
+          "Extrae el ZIP de la release y abre CoJ-VR.cmd. Selecciona la carpeta del juego e instala el mod.",
+          "Inicia SteamVR y ejecuta el juego en D3D9. Para las siguientes sesiones utiliza Prepare play session."
+        ],
+        "note": "Campaña de Steam completada por el autor con PS VR2 y Sense. La edición GOG y otros perfiles de mandos siguen siendo experimentales."
+      },
+      "en": {
+        "features": [
+          "Game-rendered stereo, tracked head and hands, physical movement and turning options.",
+          "VR interactions, optional manual reloading, adapted HUD and menus.",
+          "Installer with resolution selection, updates, diagnostics and recovery."
+        ],
+        "requirements": "Windows 10/11 x64, Call of Juarez (2006), SteamVR, a PCVR headset and Direct3D 9 mode.",
+        "steps": [
+          "Run the original game once in D3D9, back up your saves and close it.",
+          "Extract the release ZIP, open CoJ-VR.cmd, select the game directory and install the mod.",
+          "Start SteamVR and launch the game in D3D9. Use Prepare play session for subsequent sessions."
+        ],
+        "note": "The author completed the Steam campaign with PS VR2 and Sense. The GOG build and other controller profiles remain experimental."
+      }
+    }
+  },
+  {
+    "repo": "penumbra_vr_framework",
+    "featured": true,
+    "group": "vr",
+    "title": "Penumbra VR Framework",
+    "version": "v1.0.15",
+    "image": "assets/banner/penumbra-vr-framework.png",
+    "tech": "SteamVR · Steam",
+    "es": "Un framework VR para Overture, Black Plague y Requiem, con movimiento a escala de habitación y un instalador común.",
+    "en": "A VR framework for Overture, Black Plague and Requiem, with room-scale movement and a shared installer.",
+    "detail": {
+      "asset": "PenumbraVR-Setup-1.0.15.exe",
+      "es": {
+        "features": [
+          "Overture, Black Plague y Requiem en un único framework.",
+          "Estéreo, seguimiento de cabeza y manos, interacción con objetos y movimiento a escala de habitación.",
+          "Instalador común con módulos opcionales, reparación y desinstalación."
+        ],
+        "requirements": "Ediciones Steam de Penumbra, Windows, SteamVR, visor PCVR y dos mandos rastreados. Requiem requiere Black Plague.",
+        "steps": [
+          "Instala los juegos de Steam que poseas y SteamVR.",
+          "Descarga el instalador, selecciona los juegos detectados y los componentes que quieras instalar.",
+          "Inicia SteamVR y abre el juego normalmente."
+        ],
+        "note": "Validado principalmente con PS VR2 Sense. Los paquetes Linux/Proton disponibles en la release y otros perfiles de mandos requieren más pruebas."
+      },
+      "en": {
+        "features": [
+          "Overture, Black Plague and Requiem in a single framework.",
+          "Stereo, tracked head and hands, object interactions and room-scale movement.",
+          "Shared installer with optional modules, repair and removal."
+        ],
+        "requirements": "Steam editions of Penumbra, Windows, SteamVR, a PCVR headset and two tracked controllers. Requiem requires Black Plague.",
+        "steps": [
+          "Install the Steam games you own and SteamVR.",
+          "Download the installer and select the detected games and optional components.",
+          "Start SteamVR and launch the game normally."
+        ],
+        "note": "Primarily validated with PS VR2 Sense. Linux/Proton packages available in the release and other controller profiles require further testing."
+      }
+    }
+  },
+  {
+    "repo": "crisol-vr",
+    "group": "vr",
+    "title": "Crisol: Theater of Idols",
+    "version": "v1.0.2",
+    "image": "media/crisol-theater-of-idols-vr-banner.png",
+    "tech": "UEVR · OpenXR",
+    "es": "Perfil UEVR con apuntado 6DoF, manos del juego y controles PS VR2 Sense.",
+    "en": "UEVR profile with 6DoF aiming, in-game hands and PS VR2 Sense controls.",
+    "detail": {
+      "asset": "CRToiPrototype-Win64-Shipping.zip",
+      "es": {
+        "features": [
+          "Apuntado 6DoF independiente de la vista, manos del juego y apoyo experimental a dos manos.",
+          "Interfaz adaptada al visor, menús e interacciones contextuales.",
+          "Perfil OpenXR y asignación PS VR2 Sense compartida en SteamVR."
+        ],
+        "requirements": "Copia de PC de Crisol: Theater of Idols, UEVR nightly, visor y mandos compatibles con OpenXR.",
+        "steps": [
+          "Descarga el ZIP del perfil e impórtalo en UEVR con Import Config sin extraerlo.",
+          "Inicia el runtime OpenXR de tu visor y el juego. Selecciona CRToiPrototype-Win64-Shipping.exe en UEVR e inyecta usando OpenXR.",
+          "Si usas Sense, selecciona en SteamVR la asignación comunitaria de Oni. Consulta el README para la alternativa local."
+        ],
+        "note": "Probado por el autor con PS VR2 Sense, SteamVR y UEVR OpenXR. Algunas poses e interacciones son experimentales."
+      },
+      "en": {
+        "features": [
+          "6DoF aiming independent of head movement, native hands and experimental two-handed support.",
+          "Headset-following interface, menus and contextual interactions.",
+          "OpenXR profile and shared PS VR2 Sense bindings in SteamVR."
+        ],
+        "requirements": "PC copy of Crisol: Theater of Idols, UEVR nightly, an OpenXR-compatible headset and motion controllers.",
+        "steps": [
+          "Download the profile ZIP and use Import Config in UEVR without extracting it.",
+          "Start your headset's OpenXR runtime and the game. Select CRToiPrototype-Win64-Shipping.exe in UEVR and inject using OpenXR.",
+          "For Sense, select Oni's community controller layout in SteamVR. See the README for the local alternative."
+        ],
+        "note": "Tested by the author with PS VR2 Sense, SteamVR and UEVR OpenXR. Some poses and interactions are experimental."
+      }
+    }
+  },
+  {
+    "repo": "boltgun-vr",
+    "group": "vr",
+    "title": "Warhammer 40,000: Boltgun",
+    "version": "v1.1.1",
+    "image": "assets/banner/boltgun-vr.png",
+    "tech": "UEVR · OpenXR",
+    "es": "Perfil de realidad virtual con controles de movimiento y una interfaz adaptada.",
+    "en": "A VR profile with motion controls and an adapted interface.",
+    "detail": {
+      "asset": "BoltgunVR-v1.1.1.zip",
+      "es": {
+        "features": [
+          "Perfil UEVR con mandos de movimiento, rueda de equipamiento y presentación VR.",
+          "Modelos 3D rastreados opcionales y adaptaciones de interfaz.",
+          "Instalador del perfil y configuraciones OpenXR."
+        ],
+        "requirements": "Boltgun original para Windows, UEVR, runtime OpenXR y visor PCVR con mandos de movimiento.",
+        "steps": [
+          "Instala UEVR desde su repositorio oficial y configura tu visor.",
+          "Extrae el ZIP, abre Boltgun VR.cmd y elige la instalación del perfil correspondiente a tus mandos.",
+          "Inicia el juego y la interfaz de UEVR desde el menú. Selecciona OpenXR e inyecta manualmente."
+        ],
+        "note": "PS VR2 Sense es la configuración probada. Las asignaciones adicionales de v1.1.1 y los componentes 3D opcionales tienen limitaciones documentadas."
+      },
+      "en": {
+        "features": [
+          "UEVR profile with motion controllers, equipment wheel and VR presentation.",
+          "Optional tracked 3D models and interface adaptations.",
+          "Profile installer and OpenXR bindings."
+        ],
+        "requirements": "Original Boltgun for Windows, UEVR, an OpenXR runtime and a PCVR headset with motion controllers.",
+        "steps": [
+          "Install UEVR from its official repository and set up your headset.",
+          "Extract the ZIP, open Boltgun VR.cmd and choose the profile installation matching your controllers.",
+          "Launch the game and UEVR frontend from the menu. Select OpenXR and inject manually."
+        ],
+        "note": "PS VR2 Sense is the tested configuration. Additional v1.1.1 bindings and optional 3D components have documented limitations."
+      }
+    }
+  },
+  {
+    "repo": "robotics-notes-elite-es",
+    "group": "translations",
+    "title": "ROBOTICS;NOTES ELITE",
+    "version": "v1.0.0",
+    "tech": "Steam · CoZ 1.1.0",
+    "es": "Traducción al castellano de ROBOTICS;NOTES ELITE para Steam, con instalador gráfico.",
+    "en": "Spanish translation of ROBOTICS;NOTES ELITE for Steam, with a graphical installer.",
+    "detail": {
+      "asset": "ROBOTICS-NOTES-ELITE-ES-v1.0.0.zip",
+      "es": {
+        "features": [
+          "Localización al castellano para la edición de Steam.",
+          "Instalador gráfico con detección de las bibliotecas de Steam y comprobación de archivos.",
+          "Copia de respaldo para restaurar los archivos anteriores con Desinstalar.cmd."
+        ],
+        "requirements": "ROBOTICS;NOTES ELITE para Steam en Windows y el parche 1.1.0 de Committee of Zero instalado previamente.",
+        "steps": [
+          "Instala el parche 1.1.0 de Committee of Zero y cierra el juego.",
+          "Descarga y extrae el ZIP completo. Abre Instalar.cmd.",
+          "Confirma la carpeta detectada o selecciona la que contiene Game.exe. Pulsa Instalar y, cuando termine, inicia el juego desde Steam."
+        ],
+        "note": "La versión estable se confirmó dentro del juego. La instalación y la restauración se verificaron con Committee of Zero 1.1.0."
+      },
+      "en": {
+        "features": [
+          "Spanish localization for the Steam edition.",
+          "Graphical installer with Steam library detection and file validation.",
+          "Backup that can be restored using Desinstalar.cmd."
+        ],
+        "requirements": "ROBOTICS;NOTES ELITE for Steam on Windows with Committee of Zero patch 1.1.0 already installed.",
+        "steps": [
+          "Install Committee of Zero patch 1.1.0 and close the game.",
+          "Download and extract the complete ZIP. Run Instalar.cmd.",
+          "Confirm the detected folder or select the one containing Game.exe. Choose Instalar (Install) and launch the game from Steam once installation is complete."
+        ],
+        "note": "The stable release was verified in-game. Installation and restoration were tested with Committee of Zero 1.1.0."
+      }
+    }
+  },
+  {
+    "repo": "i-am-your-beast-vr-es",
+    "group": "translations",
+    "title": "I AM YOUR BEAST VR",
+    "version": "v1.0.0",
+    "homepage": "https://rubocopter.github.io/i-am-your-beast-vr-es/",
+    "tech": "Steam · Windows",
+    "es": "Traducción al castellano de menús, HUD, objetivos y subtítulos de la edición VR.",
+    "en": "Spanish localization of menus, HUD, objectives and subtitles for the VR edition.",
+    "detail": {
+      "asset": "I-Am-Your-Beast-VR-ES-v1.0.0.zip",
+      "es": {
+        "features": [
+          "Menús, HUD, objetivos, tutorial, radio y subtítulos de campaña y escenas adicionales.",
+          "Voces originales conservadas.",
+          "Instalador con comprobación SHA-256 de los recursos."
+        ],
+        "requirements": "Windows x64, edición VR de Steam, AppID 3844740, build 26707230.",
+        "steps": [
+          "Cierra el juego y abre su carpeta desde Steam (Administrar → Ver archivos locales).",
+          "Extrae y copia el contenido del ZIP junto al ejecutable del juego.",
+          "Ejecuta Instalar.cmd o arrastra sobre él la carpeta del juego."
+        ],
+        "note": "Validado a nivel de recursos. Queda pendiente una revisión visual de toda la campaña en VR. Para desinstalar, verifica los archivos desde Steam y elimina Instalar.cmd y traduccion-es."
+      },
+      "en": {
+        "features": [
+          "Spanish menus, HUD, objectives, tutorial, radio, campaign subtitles and additional scenes.",
+          "Original voice acting preserved.",
+          "Installer with SHA-256 resource verification."
+        ],
+        "requirements": "Windows x64, Steam VR edition, AppID 3844740, build 26707230.",
+        "steps": [
+          "Close the game and open its folder from Steam (Manage → Browse local files).",
+          "Extract and copy the ZIP contents alongside the game executable.",
+          "Run Instalar.cmd or drag the game directory onto it."
+        ],
+        "note": "Resource-level validation is complete. A full visual campaign review in VR remains pending. To uninstall, verify files in Steam and remove Instalar.cmd and traduccion-es."
+      }
+    }
+  },
+  {
+    "repo": "fatal-frame-mol-es-release",
+    "group": "translations",
+    "title": "Fatal Frame: Mask of the Lunar Eclipse",
+    "version": "v1.0.0",
+    "image": "assets/banner/fatal-frame-mol-es.jpg",
+    "tech": "PC · Windows",
+    "es": "Traducción al castellano de textos y elementos gráficos de La máscara del eclipse lunar.",
+    "en": "Spanish localization of text and graphical elements in Mask of the Lunar Eclipse.",
+    "detail": {
+      "asset": "FATAL-FRAME-MOL-ES-Setup.exe",
+      "es": {
+        "features": [
+          "Traducción al castellano desde el texto original en inglés.",
+          "Adaptación de elementos gráficos y tutoriales.",
+          "Instalador con comprobación de archivos y restauración de copias."
+        ],
+        "requirements": "Fatal Frame: Mask of the Lunar Eclipse para PC (Windows).",
+        "steps": [
+          "Cierra el juego y descarga el instalador.",
+          "Ejecuta el instalador y selecciona la carpeta que contiene FATAL_FRAME_MOL.exe. Pulsa Comprobar.",
+          "Pulsa Instalar / actualizar, espera a que termine e inicia el juego."
+        ],
+        "note": "Menús comprobados; la revisión de la historia completa sigue pendiente. Los mods que sustituyan los mismos archivos pueden verse afectados. Conserva la carpeta de respaldo para restaurar el estado anterior."
+      },
+      "en": {
+        "features": [
+          "Spanish translation based on the original English text.",
+          "Adapted graphics and tutorials.",
+          "Installer with file checks and backup restoration."
+        ],
+        "requirements": "Fatal Frame: Mask of the Lunar Eclipse for PC (Windows).",
+        "steps": [
+          "Close the game and download the installer.",
+          "Run it, select the folder containing FATAL_FRAME_MOL.exe and choose Comprobar (Check).",
+          "Choose Instalar / actualizar (Install / update), wait for completion and launch the game."
+        ],
+        "note": "Menus have been checked; a complete story playthrough remains pending. Mods replacing the same files may be affected. Keep the backup folder to restore the previous state."
+      }
+    },
+    "nexus": "https://www.nexusmods.com/fatalframemaskofthelunareclipse/mods/23"
+  },
+  {
+    "repo": "fatal-frame-mobw-es-release",
+    "group": "translations",
+    "title": "Fatal Frame: Maiden of Black Water",
+    "version": "v0.1.0",
+    "beta": true,
+    "image": "assets/banner/fatal-frame-mobw-es.jpg",
+    "tech": "PC · Windows",
+    "es": "Traducción beta de La doncella del agua negra. Pendiente de revisión completa en juego.",
+    "en": "Beta Spanish localization of Maiden of Black Water. A full in-game review is pending.",
+    "detail": {
+      "asset": "FATAL-FRAME-MOBW-ES-v0.1.0.zip",
+      "es": {
+        "features": [
+          "Diálogos, subtítulos, menús y documentos traducidos al castellano.",
+          "Elementos gráficos, tutoriales y tipografía adaptada.",
+          "Paquete de instalación manual sin dependencias."
+        ],
+        "requirements": "Fatal Frame / Project Zero: Maiden of Black Water para PC (Windows).",
+        "steps": [
+          "Cierra el juego y descarga el ZIP de la traducción.",
+          "Haz una copia de seguridad de todos los archivos que vayas a sustituir.",
+          "Copia binary directamente a la carpeta que contiene FATAL_FRAME_MOBW.exe, acepta la sustitución de archivos e inicia el juego."
+        ],
+        "note": "Beta: revisión completa en juego y de textos en contexto pendiente. La instalación manual sobrescribe archivos y no realiza copias automáticamente."
+      },
+      "en": {
+        "features": [
+          "Spanish dialogue, subtitles, menus and in-game documents.",
+          "Adapted graphics, tutorials and typography.",
+          "Manual installation package with no additional dependencies."
+        ],
+        "requirements": "Fatal Frame / Project Zero: Maiden of Black Water for PC (Windows).",
+        "steps": [
+          "Close the game and download the translation ZIP.",
+          "Back up every file you intend to replace.",
+          "Copy binary directly into the folder containing FATAL_FRAME_MOBW.exe, accept file replacement and launch the game."
+        ],
+        "note": "Beta: full playthrough and contextual text review remain pending. Manual installation overwrites files and does not create backups automatically."
+      }
+    },
+    "nexus": "https://www.nexusmods.com/fatalframemaidenofblackwater/mods/37"
+  },
+  {
+    "repo": "chaos-head-noah-es",
+    "featured": true,
+    "group": "translations",
+    "title": "CHAOS;HEAD NOAH",
+    "version": "v1.1.0",
+    "image": "assets/banner/noah-castellano.png",
+    "tech": "Steam · CoZ 1.1.3",
+    "es": "Traducción narrativa al castellano y recursos gráficos de interfaz, compatible con el parche de Committee of Zero 1.1.3.",
+    "en": "Spanish narrative localization and interface graphics, compatible with Committee of Zero patch 1.1.3.",
+    "detail": {
+      "asset": "CHAOS-HEAD-NOAH-ES-Setup.exe",
+      "es": {
+        "features": [
+          "Traducción narrativa completa al castellano con revisión editorial.",
+          "Nueve recursos gráficos de interfaz localizados en v1.1.0.",
+          "Instalador que detecta Steam y permite actualizar desde v1.0.0."
+        ],
+        "requirements": "CHAOS;HEAD NOAH para Steam, Windows x64 y Committee of Zero Overhaul Patch 1.1.3 instalado previamente.",
+        "steps": [
+          "Instala el parche 1.1.3 de Committee of Zero.",
+          "Descarga y abre CHAOS-HEAD-NOAH-ES-Setup.exe. Comprueba que detecta el juego y CoZ.",
+          "Pulsa Instalar y espera a que finalice la verificación antes de abrir el juego."
+        ],
+        "note": "La actualización puede tardar por la reconstrucción y verificación de un archivo de recursos de unos 2,26 GB."
+      },
+      "en": {
+        "features": [
+          "Complete Spanish narrative localization with editorial review.",
+          "Nine localized interface graphics in v1.1.0.",
+          "Installer with Steam detection and upgrades from v1.0.0."
+        ],
+        "requirements": "CHAOS;HEAD NOAH for Steam, Windows x64 and Committee of Zero Overhaul Patch 1.1.3 already installed.",
+        "steps": [
+          "Install Committee of Zero patch 1.1.3.",
+          "Download and run CHAOS-HEAD-NOAH-ES-Setup.exe. Confirm that the game and CoZ are detected.",
+          "Choose Instalar (Install) and wait for verification before launching the game."
+        ],
+        "note": "The update may take longer because it reconstructs and verifies a resource file of approximately 2.26 GB."
+      }
+    },
+    "nexus": "https://www.nexusmods.com/chaosheadnoah/mods/1"
+  },
+  {
+    "repo": "LTR-Bridge",
+    "group": "research",
+    "title": "LTR Bridge",
+    "tech": "C++ · Direct3D",
+    "es": "Investigación sobre reconstrucción temporal, antialiasing y escalado modernos en motores antiguos, con VR en el horizonte.",
+    "en": "Research into modern temporal reconstruction, antialiasing and upscaling for legacy renderers, including VR.",
+    "detail": {
+      "es": {
+        "features": [
+          "Investigación de color, profundidad, vectores de movimiento, jitter e historial temporal en renderizadores antiguos.",
+          "Pruebas de transporte de recursos entre procesos y APIs Direct3D, con aislamiento de historial por ojo.",
+          "Experimentos controlados de reconstrucción XeSS y arranque OpenXR."
+        ],
+        "requirements": "Proyecto de investigación dirigido a desarrolladores. Consulta los requisitos de compilación y el mapa de documentación del repositorio.",
+        "steps": [],
+        "note": "Sin release para jugadores. La reconstrucción completa de escenas de juegos reales y la presentación en visores VR siguen pendientes de validación."
+      },
+      "en": {
+        "features": [
+          "Research into color, depth, motion vectors, jitter and temporal history in legacy renderers.",
+          "Cross-process resource transport experiments across Direct3D APIs, including per-eye history isolation.",
+          "Controlled XeSS reconstruction and OpenXR bootstrap experiments."
+        ],
+        "requirements": "Developer-oriented research project. See the repository's build requirements and documentation map.",
+        "steps": [],
+        "note": "No player release. Complete reconstruction of real game scenes and VR headset presentation remain to be validated."
+      }
+    }
+  },
+  {
+    "repo": "C4-621-VR",
+    "title": "C4-621 VR",
+    "tech": "D3D12 · OpenXR",
+    "es": "Prototipo experimental de realidad virtual para Armored Core VI: Fires of Rubicon.",
+    "en": "Experimental virtual reality prototype for Armored Core VI: Fires of Rubicon.",
+    "detail": {
+      "es": {
+        "features": [
+          "Captura de la escena en tiempo real y reconstrucción estereoscópica experimental.",
+          "Presentación mediante OpenXR y seguimiento rotacional de la cabeza (3DoF)."
+        ],
+        "requirements": "Investigación para PCVR en Windows.",
+        "steps": [],
+        "note": "Las pruebas acotadas con visor han mostrado estéreo y seguimiento de cabeza. Queda por resolver la calidad visual y validar una experiencia completa. Sin descarga pública."
+      },
+      "en": {
+        "features": [
+          "Live scene capture and experimental stereo reconstruction.",
+          "OpenXR presentation and rotational head tracking (3DoF)."
+        ],
+        "requirements": "Windows PCVR research.",
+        "steps": [],
+        "note": "Limited headset trials have demonstrated stereo and head tracking. Visual quality and a complete experience remain to be validated. No public download."
+      }
+    },
+    "group": "wip",
+    "private": true
+  },
+  {
+    "repo": "re2-shared-world",
+    "title": "Resident Evil 2 — Shared World",
+    "tech": "REFramework · Lua",
+    "es": "Mod experimental que recupera parte del espíritu del sistema zapping del Resident Evil 2 original.",
+    "en": "Experimental mod bringing back some of the original Resident Evil 2's zapping system.",
+    "detail": {
+      "es": {
+        "features": [
+          "Persistencia de recogidas de recursos entre campañas vinculadas de Leon A y Claire B.",
+          "Experimentación con consecuencias compartidas y equilibrio de recursos."
+        ],
+        "requirements": "Resident Evil 2 Remake para PC y REFramework.",
+        "steps": [],
+        "note": "Prototipo con pruebas limitadas de persistencia entre campañas. El alcance completo sigue pendiente y no hay descarga pública."
+      },
+      "en": {
+        "features": [
+          "Persistence of resource pickups across linked Leon A and Claire B campaigns.",
+          "Experiments with shared consequences and resource balance."
+        ],
+        "requirements": "Resident Evil 2 Remake for PC and REFramework.",
+        "steps": [],
+        "note": "Prototype with limited cross-campaign persistence testing. The full scope remains pending and there is no public download."
+      }
+    },
+    "group": "wip",
+    "private": true
+  },
+  {
+    "repo": "chaos-child-es",
+    "gallery": [
+      { "file": "chaos-child-es/aviso-ficcion.jpg", "es": "Aviso de ficción", "en": "Fiction disclaimer" },
+      { "file": "chaos-child-es/ayuda-controles.jpg", "es": "Ayuda de controles", "en": "Control guide" },
+      { "file": "chaos-child-es/dialogo-kurusu.jpg", "es": "Diálogo de Kurusu", "en": "Kurusu dialogue" },
+      { "file": "chaos-child-es/dialogo-miyashiro.jpg", "es": "Diálogo de Miyashiro", "en": "Miyashiro dialogue" },
+      { "file": "chaos-child-es/dialogo-tanaka.jpg", "es": "Diálogo de Tanaka", "en": "Tanaka dialogue" },
+      { "file": "chaos-child-es/historial.jpg", "es": "Historial de diálogo", "en": "Dialogue history" },
+      { "file": "chaos-child-es/tips.jpg", "es": "Glosario de términos", "en": "Tips glossary" },
+      { "file": "chaos-child-es/confirmacion-salida.jpg", "es": "Confirmación de salida", "en": "Exit confirmation" }
+    ],
+    "group": "translations-wip",
+    "private": true,
+    "title": "CHAOS;CHILD",
+    "tech": "ES",
+    "es": "Proyecto de traducción al castellano de la novela visual CHAOS;CHILD.",
+    "en": "Spanish translation project for the visual novel CHAOS;CHILD.",
+    "detail": {
+      "es": {
+        "features": ["Localización al castellano."],
+        "requirements": "Ediciones compatibles por confirmar.",
+        "steps": [],
+        "note": "Proyecto en desarrollo. Sin descarga pública."
+      },
+      "en": {
+        "features": ["Spanish localization."],
+        "requirements": "Compatible editions to be confirmed.",
+        "steps": [],
+        "note": "Project in development. No public download."
+      }
+    }
+  },
+  {
+    "repo": "yakuza-kenzan-es",
+    "group": "translations-wip",
+    "private": true,
+    "title": "Yakuza Kenzan",
+    "tech": "ES",
+    "es": "Proyecto de traducción al castellano de Yakuza Kenzan.",
+    "en": "Spanish translation project for Yakuza Kenzan.",
+    "detail": {
+      "es": {
+        "features": ["Localización al castellano."],
+        "requirements": "Requisitos y compatibilidad por confirmar.",
+        "steps": [],
+        "note": "Proyecto en desarrollo. Sin descarga pública."
+      },
+      "en": {
+        "features": ["Spanish localization."],
+        "requirements": "Requirements and compatibility to be confirmed.",
+        "steps": [],
+        "note": "Project in development. No public download."
+      }
+    }
+  },
+  {
+    "repo": "phoenix-wright-ace-attorney-trilogy-es",
+    "group": "translations-wip",
+    "private": true,
+    "title": "Phoenix Wright: Ace Attorney Trilogy",
+    "tech": "JA → ES",
+    "es": "Retraducción al castellano de la trilogía, con el texto japonés original como fuente y la fidelidad al original como objetivo.",
+    "en": "Spanish retranslation of the trilogy, using the original Japanese text as its source and aiming for fidelity to the original.",
+    "detail": {
+      "es": {
+        "features": ["Traducción directa del japonés al castellano.", "Fidelidad al sentido, tono y matices del texto original."],
+        "requirements": "Ediciones compatibles por confirmar.",
+        "steps": [],
+        "note": "Proyecto en desarrollo. Sin descarga pública."
+      },
+      "en": {
+        "features": ["Direct translation from Japanese into Spanish.", "Faithfulness to the meaning, tone and nuances of the original text."],
+        "requirements": "Compatible editions to be confirmed.",
+        "steps": [],
+        "note": "Project in development. No public download."
+      }
+    }
+  }
+]

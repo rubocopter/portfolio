@@ -1,0 +1,36 @@
+# Onitaku · Portfolio
+
+Sitio estático bilingüe (español e inglés) para los proyectos publicados y las fichas de proyectos en desarrollo de rubocopter.
+
+## Desarrollo
+
+Requiere Node.js. No necesita dependencias de npm.
+
+```powershell
+node build.mjs
+```
+
+Abre `index.html` o sirve el directorio con un servidor HTTP estático. La portada enlaza a dos catálogos independientes: `vr/index.html` (mods VR, herramientas, investigación y proyectos en desarrollo) y `translations/index.html` (traducciones). La versión inglesa conserva la misma estructura bajo `en/`. Cada proyecto dispone de una página en `projects/<repo>/index.html` y su equivalente en `en/projects/<repo>/index.html`.
+
+## Actualización del catálogo
+
+Edita `projects.json` y vuelve a ejecutar el comando. Cada entrada contiene la categoría, el repositorio público, las descripciones en ambos idiomas y, cuando existe, el identificador de la release. El objeto `detail` contiene las características, requisitos, pasos de instalación y estado de compatibilidad por idioma, y `asset` identifica el archivo principal de la release. Actualiza la versión y el nombre del archivo cuando publiques una nueva, y comprueba que las instrucciones siguen vigentes. Las imágenes de `assets/` proceden de las cabeceras públicas de los respectivos proyectos, indicadas por `image` en el catálogo.
+
+Para proyectos sin publicación pública, utiliza la categoría `wip` (mods y herramientas) o `translations-wip` (traducciones) y `private: true`. El generador muestra su ficha sin enlaces al repositorio privado, versiones ni descargas. El campo opcional `paused: true` identifica una línea de investigación pausada.
+
+El campo `featured: true` incluye una publicación con imagen en la portada. La primera entrada destacada del catálogo ocupa el bloque principal. El campo opcional `gallery` contiene capturas locales con una ruta relativa a `assets/` (`file`) y pies de foto en ambos idiomas (`es`, `en`).
+
+El catálogo inicial se verificó contra GitHub el 4 de diciembre de 2026.
+
+## Alojamiento
+
+Los HTML generados y sus recursos están listos para un alojamiento estático, como GitHub Pages desde la raíz de la rama de publicación. Las rutas relativas permiten utilizar un dominio o una subruta. La publicación y el repositorio remoto se configuran aparte.
+
+Cuando conozcas la URL pública definitiva, indica la raíz HTTPS antes de generar la web para incluir enlaces canónicos y vistas previas al compartir:
+
+```powershell
+$env:SITE_URL = 'https://example.com/portfolio/'
+node build.mjs
+```
+
+Los créditos, licencias, requisitos y soporte de cada mod o traducción se mantienen en su propio repositorio.
