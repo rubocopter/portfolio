@@ -41,7 +41,7 @@ El aviso bilingüe del portfolio se mantiene en `derechos.html`. El generador a�
 
 ## Identidad visual
 
-La marca tipográfica se mantiene en `assets/oni-mark.svg` y `assets/favicon.svg`. El glifo 鬼 está convertido a contorno vectorial a partir de Noto Serif CJK JP Bold (SIL Open Font License 1.1); no se distribuye el archivo de fuente. La paleta de marca usa obsidiana, marfil y bermellón; los acentos de VR, traducciones y laboratorio son independientes. La selección de publicaciones recientes es editorial y se actualiza en el generador.
+La identidad visible, el kanji 鬼 y los encabezados utilizan [Shippori Mincho](https://fonts.google.com/specimen/Shippori+Mincho), pesos 600, 700 y 800, con carga desde Google Fonts y fuentes alternativas locales. Licencia [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/shipporimincho/OFL.txt). El favicon vectorial existente conserva su contorno anterior; no se distribuyen archivos de fuente. Los textos de lectura y navegación mantienen la familia sans serif y los metadatos su familia monoespaciada. La paleta de marca usa obsidiana, marfil y bermellón; los acentos de VR, traducciones y laboratorio son independientes. La selección de publicaciones recientes es editorial y se actualiza en el generador.
 
 ### Orden de lectura de Science Adventure
 
