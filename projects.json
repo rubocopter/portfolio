@@ -205,7 +205,9 @@
         ],
         "note": "Resource-level validation is complete. A full visual campaign review in VR remains pending. To uninstall, verify files in Steam and remove Instalar.cmd and traduccion-es."
       }
-    }
+    },
+    "officialCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3844740/421fcb71f57ebab64544140e59bfa40e7447308f/capsule_616x353.jpg?t=1789664533",
+    "coverSource": "https://store.steampowered.com/app/3844740/"
   },
   {
     "repo": "fatal-frame-mol-es-release",
@@ -413,7 +415,8 @@
         "steps": [],
         "note": "No player release. Complete reconstruction of real game scenes and VR headset presentation remain to be validated."
       }
-    }
+    },
+    "localCover": "assets/ltr-bridge.svg"
   },
   {
     "repo": "C4-621-VR",
@@ -442,7 +445,9 @@
       }
     },
     "group": "wip",
-    "private": true
+    "private": true,
+    "officialCover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888160/capsule_616x353.jpg?t=1748630736",
+    "coverSource": "https://store.steampowered.com/app/1888160/"
   },
   {
     "repo": "re2-shared-world",
@@ -471,7 +476,9 @@
       }
     },
     "group": "wip",
-    "private": true
+    "private": true,
+    "officialCover": "https://m.media-amazon.com/images/M/MV5BNDFhMWM4NTMtM2U0Zi00NzJhLWE1ODctOWJlNTk4NWRkMThmXkEyXkFqcGc%40._V1_.jpg",
+    "coverSource": "https://www.imdb.com/title/tt7826034/"
   },
   {
     "repo": "chaos-child-steam-es",
@@ -586,7 +593,9 @@
         "steps": [],
         "note": "Project in development. No public download."
       }
-    }
+    },
+    "officialCover": "https://pbs.twimg.com/media/Fqfp-NqacAAASOi.jpg",
+    "coverSource": "https://x.com/ryugagotoku/status/1632576735337402368"
   },
   {
     "repo": "phoenix-wright-ace-attorney-trilogy-es",
@@ -616,6 +625,8 @@
         "steps": [],
         "note": "Project in development. No public download."
       }
-    }
+    },
+    "officialCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/787480/capsule_616x353.jpg?t=1768866317",
+    "coverSource": "https://store.steampowered.com/app/787480/"
   }
 ]

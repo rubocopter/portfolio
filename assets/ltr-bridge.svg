@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<title>LTR Bridge — temporal reconstruction research</title>
+<defs><pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#9e8bc5" stroke-opacity=".14"/></pattern><linearGradient id="bg"><stop stop-color="#131522"/><stop offset="1" stop-color="#23213b"/></linearGradient><linearGradient id="flow"><stop stop-color="#8ec4de"/><stop offset="1" stop-color="#c3b0f3"/></linearGradient></defs>
+<path fill="url(#bg)" d="M0 0h1280v720H0z"/><path fill="url(#grid)" d="M0 0h1280v720H0z"/><path fill="none" stroke="#726589" d="M32 32h1216v656H32z"/>
+<g fill="none" stroke="#8ec4de" stroke-width="2" opacity=".8"><path d="M80 130h270v210H80zM104 154h270v210H104zM128 178h270v210H128z"/><path d="m128 388 95-118 175 118m-128-210v210M128 282h270"/><circle cx="224" cy="270" r="13"/></g>
+<g fill="none" stroke="url(#flow)" stroke-width="2"><path d="M420 190h90l100 96h188l100-96h280M420 252h90l100 34m-190 42h90l100-42M798 286l100 42h280"/><rect x="610" y="214" width="188" height="144" rx="8"/><path d="M640 254h128m-128 32h128m-128 32h128"/></g>
+<g fill="none" stroke="#c3b0f3" stroke-width="2"><path d="M924 110h250v170H924zM924 310h250v110H924z"/><path d="m924 280 88-100 162 100m-250 140 88-73 162 73"/><circle cx="1012" cy="180" r="10"/><circle cx="1012" cy="347" r="10"/></g>
+<g font-family="monospace" font-size="18" fill="#c3b0f3"><text x="80" y="92">FRAME INPUT / HISTORY</text><text x="610" y="192">TEMPORAL BRIDGE</text><text x="924" y="92">RECONSTRUCTION</text><text x="80" y="455">COLOR / DEPTH / MOTION / JITTER</text><text x="924" y="455">STEREO / OPENXR</text></g>
+<path d="M80 485h1120" stroke="#726589"/><text x="76" y="592" fill="#e9e1d2" font-family="Arial,sans-serif" font-weight="800" font-size="108" letter-spacing="-5">LTR BRIDGE</text><text x="82" y="642" fill="#c3b0f3" font-family="monospace" font-size="22" letter-spacing="3">TEMPORAL RECONSTRUCTION / RENDERING RESEARCH</text><text x="1200" y="642" fill="#c3b0f3" font-family="monospace" font-size="18" text-anchor="end">ONITAKU LAB</text>
+</svg>

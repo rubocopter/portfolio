@@ -88,7 +88,7 @@ const projectSlug = p => p.slug ?? p.repo;
 const projectPath = p => 'projects/' + projectSlug(p) + '/index.html';
 const coverPath = p => 'assets/' + p.repo + '.webp';
 function tone(p){return p.group==='vr'?'vr':p.group.startsWith('translations')?'translations':'lab'}
-function visual(p){return p.officialCover ? p.officialCover : p.image?coverPath(p):p.gallery?.find(item=>item.file.endsWith('/dialogo-kurusu.jpg'))?'assets/'+p.gallery.find(item=>item.file.endsWith('/dialogo-kurusu.jpg')).file:p.gallery?.[0]?'assets/'+p.gallery[0].file:null}
+function visual(p){return p.localCover || (p.officialCover ? p.officialCover : p.image?coverPath(p):p.gallery?.find(item=>item.file.endsWith('/dialogo-kurusu.jpg'))?'assets/'+p.gallery.find(item=>item.file.endsWith('/dialogo-kurusu.jpg')).file:p.gallery?.[0]?'assets/'+p.gallery[0].file:null)}
 function homeContent(lang,prefix){
  const es=lang==='es',c=copy[lang],url=projectPath(lead);
  const disciplines=[
@@ -146,7 +146,15 @@ for (const p of projects) {
   if (p.version && !/^v\d[\w.-]*$/.test(p.version)) throw new Error('Invalid release: ' + p.version);
   if (p.private && (p.version || p.homepage || !isWip(p))) throw new Error('Private WIP cannot expose releases or homepage: ' + p.repo);
   if (p.nexus && (p.private || !/^https:\/\/www\.nexusmods\.com\/[a-z0-9]+\/mods\/\d+$/.test(p.nexus))) throw new Error('Invalid public Nexus Mods URL: ' + p.repo);
-  if (p.officialCover && (!/^https:\/\/shared\.fastly\.steamstatic\.com\/store_item_assets\/steam\/apps\/\d+\/capsule_616x353\.jpg\?t=\d+$/.test(p.officialCover) || !/^https:\/\/store\.steampowered\.com\/app\/\d+\/$/.test(p.coverSource))) throw new Error('Invalid official cover: ' + p.repo);
+  if (p.officialCover && !(
+    (/^https:\/\/shared\.(?:fastly|akamai)\.steamstatic\.com\/store_item_assets\/steam\/apps\/\d+\/(?:[a-f0-9]{40}\/)?capsule_616x353\.jpg\?t=\d+$/.test(p.officialCover) && /^https:\/\/store\.steampowered\.com\/app\/\d+\/$/.test(p.coverSource)) ||
+    (p.repo === 'yakuza-kenzan-es' && p.officialCover === 'https://pbs.twimg.com/media/Fqfp-NqacAAASOi.jpg' && p.coverSource === 'https://x.com/ryugagotoku/status/1632576735337402368') ||
+    (p.repo === 're2-shared-world' && /^https:\/\/m\.media-amazon\.com\/images\/M\/[A-Za-z0-9%._-]+\.jpg$/.test(p.officialCover) && p.coverSource === 'https://www.imdb.com/title/tt7826034/')
+  )) throw new Error('Invalid official cover: ' + p.repo);
+  if (p.localCover) {
+    if (!/^assets\/[a-z0-9-]+\.svg$/.test(p.localCover)) throw new Error('Invalid local cover: ' + p.repo);
+    await access(path.join(root,p.localCover));
+  }
   if (p.image && !/^[\w./-]+$/.test(p.image)) throw new Error('Invalid image path: ' + p.image);
   if (p.image) await access(path.join(root, coverPath(p)));
   if (!p.detail || (p.version && !/^[\w.-]+$/.test(p.detail.asset || ''))) throw new Error('Missing project details or release asset: ' + p.repo);
@@ -260,7 +268,7 @@ ${metadata(lang, projectPath(p), p.title + ' · Onitaku', p[lang], prefix, art)}
 <h1>${escape(p.title)}</h1><p class="intro">${escape(p[lang])}</p>
 <div class="actions">${download}${p.private || !p.version ? '' : `<a class="button" href="${safeUrl(repo)}">GitHub</a>`}${p.nexus ? `<a class="button" href="${safeUrl(p.nexus)}">Nexus Mods</a>` : ''}</div>
 <div class="project-facts"><div><span>${lang === 'es' ? 'PLATAFORMA / TECNOLOGÍA' : 'PLATFORM / TECHNOLOGY'}</span><strong>${escape(p.tech)}</strong></div><div><span>${lang === 'es' ? 'ESTADO' : 'STATUS'}</span><strong>${version}</strong></div>${p.version?`<div class="project-file"><span>${lang === 'es' ? 'ARCHIVO' : 'FILE'}</span><strong>${escape(p.detail.asset)}</strong></div>`:''}</div></div>
-${art ? `<div class="project-cover"><img src="${imageHref(prefix, art)}" referrerpolicy="no-referrer" alt="" fetchpriority="high"></div>` : `<div class="project-cover project-placeholder" aria-hidden="true"><span>${tone(p) === 'translations' ? 'ES.' : 'LAB.'}</span><strong>${escape(p.title)}</strong></div>`}
+${art ? `<div class="project-cover"><img src="${imageHref(prefix, art)}" referrerpolicy="no-referrer" alt="" fetchpriority="high">${p.coverSource ? `<a class="art-credit" href="${safeUrl(p.coverSource)}">${lang === 'es' ? 'Arte del juego original ↗' : 'Original game artwork ↗'}</a>` : ''}</div>` : `<div class="project-cover project-placeholder" aria-hidden="true"><span>${tone(p) === 'translations' ? 'ES.' : 'LAB.'}</span><strong>${escape(p.title)}</strong></div>`}
 </section>
 <nav class="section-nav project-nav" aria-label="${lang === 'es' ? 'Contenido del proyecto' : 'Project contents'}"><a href="#overview">${isWip(p) ? (lang === 'es' ? 'Alcance' : 'Scope') : labels.features}</a>${d.steps.length ? `<a href="#installation">${labels.install}</a>` : ''}${p.gallery?.length ? `<a href="#gallery">${areaCopy[lang].gallery}</a>` : ''}<a href="#compatibility">${labels.status}</a>${p.private ? '' : `<a href="#support">${labels.docs}</a>`}</nav>
 <section class="project-section project-overview" id="overview"><div><h2>${isWip(p) ? (lang === 'es' ? 'Alcance del proyecto' : 'Project scope') : labels.features}</h2><ul class="project-features">${d.features.map(f => `<li>${escape(f)}</li>`).join('')}</ul></div><aside class="project-requirements"><h2>${p.group === 'wip' ? (lang === 'es' ? 'Entorno de desarrollo' : 'Development environment') : labels.requirements}</h2><p>${escape(d.requirements)}</p></aside></section>
@@ -272,7 +280,7 @@ ${p.private ? '' : `<section class="project-section" id="support"><h2>${labels.d
 <a class="button" href="${safeUrl(repo)}">${labels.github}</a>
 ${rightsPaths[p.repo] ? `<a class="button" href="${safeUrl(repo + '/blob/HEAD/' + rightsPaths[p.repo])}">${lang === 'es' ? 'Derechos y licencias' : 'Rights and licenses'}</a>` : ''}
 ${p.version ? `<a class="button" href="${safeUrl(repo + '/releases')}">${labels.releases}</a>` : ''}
-${p.coverSource ? `<a class="button" href="${safeUrl(p.coverSource)}">${lang === 'es' ? 'Juego original / portada oficial' : 'Original game / official artwork'}</a>` : ''}
+
 <a class="button" href="${safeUrl(repo + '/issues')}">${labels.issues}</a>
 ${p.homepage ? `<a class="button" href="${safeUrl(p.homepage)}">${c.website}</a>` : ''}
 ${p.nexus ? `<a class="button" href="${safeUrl(p.nexus)}">Nexus Mods</a>` : ''}
