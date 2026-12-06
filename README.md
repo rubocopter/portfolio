@@ -42,3 +42,7 @@ El aviso bilingüe del portfolio se mantiene en `derechos.html`. El generador a�
 ## Identidad visual
 
 La marca tipográfica se mantiene en `assets/oni-mark.svg` y `assets/favicon.svg`. El glifo 鬼 está convertido a contorno vectorial a partir de Noto Serif CJK JP Bold (SIL Open Font License 1.1); no se distribuye el archivo de fuente. La paleta de marca usa obsidiana, marfil y bermellón; los acentos de VR, traducciones y laboratorio son independientes. La selección de publicaciones recientes es editorial y se actualiza en el generador.
+
+### Orden de lectura de Science Adventure
+
+Las fichas de `science-adventure` requieren `seriesOrder`, una posición única en el orden recomendado de las novelas principales: 1 CHAOS;HEAD NOAH, 2 STEINS;GATE, 3 ROBOTICS;NOTES ELITE, 4 CHAOS;CHILD, 5 STEINS;GATE 0, 6 ROBOTICS;NOTES DaSH, 7 ANONYMOUS;CODE. Se conserva la posición original aunque no exista una traducción en el catálogo. Referencia: https://www.kirikiribasara.com/what-is-sciadv/ y https://sciadvseri.es/entries/.

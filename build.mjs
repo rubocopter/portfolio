@@ -78,6 +78,7 @@ const safeUrl = value => {
   return escape(url.href);
 };
 const ids = new Set();
+const sciAdvOrders = new Set();
 const projectCopy = {
   es: { back: 'Todos los proyectos', features: 'Qué incluye', requirements: 'Requisitos', install: 'Instalación', status: 'Compatibilidad y estado', docs: 'Documentación y soporte', issues: 'Informar de un problema', releases: 'Todas las versiones', releaseNotes: 'Notas de la versión', research: 'Consultar el proyecto', github: 'Repositorio en GitHub' },
   en: { back: 'All projects', features: 'Features', requirements: 'Requirements', install: 'Installation', status: 'Compatibility and status', docs: 'Documentation and support', issues: 'Report an issue', releases: 'All releases', releaseNotes: 'Release notes', research: 'Explore the project', github: 'GitHub repository' }
@@ -133,6 +134,10 @@ for (const p of projects) {
     throw new Error('Invalid project: ' + JSON.stringify(p));
   }
   ids.add(slug);
+  if (p.series === 'science-adventure') {
+    if (!Number.isSafeInteger(p.seriesOrder) || p.seriesOrder < 1 || sciAdvOrders.has(p.seriesOrder)) throw new Error('Invalid or duplicate Science Adventure reading order: ' + p.repo);
+    sciAdvOrders.add(p.seriesOrder);
+  }
   if (projectArea(p).slug === 'translations' && !Object.hasOwn(translationSeries, p.series)) {
     throw new Error('Invalid translation series: ' + p.repo);
   }
@@ -166,7 +171,7 @@ function card(p, lang, prefix, pagePrefix = '') {
   const release = p.version ? `<a class="button primary" href="${safeUrl(repo + '/releases/tag/' + p.version)}">${c.download}</a>` : '';
   return `<article class="card tone-${tone(p)} ${art ? 'has-cover' : 'no-cover'}">
     <a class="cover" href="${pagePrefix + projectPath(p)}" aria-label="${escape(p.title)}">${cover}<span class="cover-title">${escape(p.title)}</span></a>
-    <div class="card-body"><div class="meta"><span>${escape(p.tech)}</span><span class="version ${p.beta || isWip(p) ? 'beta' : ''}">${version}</span></div>
+    <div class="card-body">${p.series === 'science-adventure' ? `<p class="series-position">${lang === 'es' ? 'Orden de lectura' : 'Reading order'} · ${String(p.seriesOrder).padStart(2, '0')}</p>` : ''}<div class="meta"><span>${escape(p.tech)}</span><span class="version ${p.beta || isWip(p) ? 'beta' : ''}">${version}</span></div>
     <h3><a href="${pagePrefix + projectPath(p)}">${escape(p.title)}</a></h3><p>${escape(p[lang])}</p>
     <div class="actions">${release}<a class="button" href="${pagePrefix + projectPath(p)}">${c.details}</a>${p.nexus ? `<a class="button" href="${safeUrl(p.nexus)}">Nexus Mods</a>` : ''}</div></div>
   </article>`;
@@ -175,7 +180,7 @@ function catalogSections(area, lang) {
   if (area.slug === 'translations') {
     const translations = projects.filter(p => area.groups.includes(p.group));
     return Object.entries(translationSeries).map(([id, series]) => ({
-      id, title: series[lang] ?? series.title, projects: translations.filter(p => p.series === id)
+      id, title: series[lang] ?? series.title, projects: translations.filter(p => p.series === id).sort((a, b) => id === 'science-adventure' ? a.seriesOrder - b.seriesOrder : 0)
     })).filter(section => section.projects.length);
   }
   return area.groups.map(id => {
@@ -199,6 +204,7 @@ function page(lang, area = null) {
       : '<a class="text-link" href="https://sciadvseri.es/entries/">Series guide</a>') : '';
     return `<section class="section catalog-group ${id === 'research' || id === 'wip' ? 'tone-lab' : area.slug === 'translations' ? 'tone-translations' : 'tone-vr'}" id="${id}" aria-labelledby="${id}-title">
     <div class="section-head"><h2 id="${id}-title">${title}</h2>${description ? `<p>${description}</p>` : guide}</div>
+    ${id === 'science-adventure' ? `<p class="series-note">${lang === 'es' ? 'Traducciones disponibles en el orden de lectura recomendado de la saga. Para la secuencia completa, incluida STEINS;GATE, consulta la guía.' : 'Available translations in the recommended series reading order. For the complete sequence, including STEINS;GATE, see the series guide.'}</p>` : ''}
     <div class="grid ${id}">${section.projects.map(p => card(p, lang, prefix, level)).join('\n')}</div>
   </section>`;
   }).join('\n');

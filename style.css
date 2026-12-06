@@ -134,3 +134,6 @@ nav a[aria-current="page"]{color:var(--accent)}
 .oni-type{display:grid;place-items:center;min-width:0;aspect-ratio:1.25/1}.oni-type img{width:75%;max-width:230px;height:auto}
 .stats{border-top-color:#433638}.stats strong{color:var(--ivory)}
 @media(max-width:720px){.brand-mark{width:36px;height:36px;flex-basis:36px}.masthead-side{border-left:0;padding-left:0;display:grid;grid-template-columns:1fr 70px;gap:1rem;align-items:center}.oni-type{grid-column:2;grid-row:1;aspect-ratio:1}.oni-type img{width:100%}.stats{grid-column:1;grid-row:1;margin:0;padding:0;border-top:0;display:flex;flex-wrap:wrap;gap:1.25rem}}
+
+/* Recommended Science Adventure reading order */
+.series-note{color:var(--muted);max-width:76ch;margin:-.65rem 0 1.5rem;font-size:.95rem}.card-body .series-position{font-family:var(--mono);font-size:.72rem;letter-spacing:.065em;text-transform:uppercase;color:var(--accent);margin:0}
