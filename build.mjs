@@ -52,7 +52,7 @@ const copy = {
     intro: 'Otra forma de jugar.',
     subtitle: 'Realidad virtual, traducciones al castellano e investigación técnica. Proyectos independientes para explorar nuevas formas de disfrutar de los videojuegos.',
     explore: 'Explorar proyectos', about: 'Detrás de los proyectos',
-    aboutText: 'Soy Onitaku (rubocopter). Desarrollo mods de realidad virtual, localizo videojuegos al castellano y experimento con nuevas formas de jugar. El código, las instrucciones, los créditos y el soporte se mantienen en el repositorio de cada proyecto.',
+    aboutText: 'Soy Oni, también conocido como Onitaku (Oni + Otaku) y rubocopter en GitHub. Mi nombre nace del folclore japonés y de mi afición por su cultura. Desarrollo mods de realidad virtual, localizo videojuegos al castellano y experimento con nuevas formas de jugar. El código, las instrucciones, los créditos y el soporte se mantienen en el repositorio de cada proyecto.',
     section: ['Juegos clásicos y modernos adaptados a PC VR.', 'Parches de localización al castellano para juegos de PC.', 'Experimentos de renderizado y herramientas para futuros mods.', 'Prototipos y proyectos sin publicación pública. Su alcance y disponibilidad pueden cambiar.', 'Proyectos de localización en curso, todavía sin descarga pública.'],
     wip: 'En desarrollo', paused: 'Investigación pausada', unavailable: 'Sin descarga pública',
     download: 'Descargar', details: 'Detalles', website: 'Web del proyecto', research: 'En investigación', beta: 'Beta', footer: 'Proyectos no oficiales. Se requiere una copia legítima de cada juego. Las marcas y los derechos de los juegos pertenecen a sus respectivos titulares.',
@@ -64,7 +64,7 @@ const copy = {
     intro: 'A different way to play.',
     subtitle: 'Virtual reality, Spanish localizations and technical research. Independent projects exploring new ways to experience video games.',
     explore: 'Explore projects', about: 'Behind the projects',
-    aboutText: 'I am Onitaku (rubocopter). I develop virtual reality mods, localize games into Spanish and experiment with new ways to play. Code, instructions, credits and support are maintained in each project repository.',
+    aboutText: 'I am Oni, also known as Onitaku (Oni + Otaku) and rubocopter on GitHub. My name draws on Japanese folklore and my interest in its culture. I develop virtual reality mods, localize games into Spanish and experiment with new ways to play. Code, instructions, credits and support are maintained in each project repository.',
     section: ['Classic and modern games adapted for PC VR.', 'Spanish localization patches for PC games.', 'Rendering experiments and tools for future mods.', 'Unreleased prototypes and projects. Scope and availability may change.', 'Ongoing localization projects with no public download yet.'],
     wip: 'In development', paused: 'Research paused', unavailable: 'No public download',
     download: 'Download', details: 'Details', website: 'Project website', research: 'Research', beta: 'Beta', footer: 'Unofficial projects. A legitimate copy of each game is required. Game trademarks and rights belong to their respective owners.',
@@ -95,7 +95,7 @@ function homeContent(lang,prefix){
  {id:'translations',num:'02',title:es?'Traducciones':'Translations',desc:es?'Historias que cruzan fronteras. Parches al castellano.':'Stories across borders. Spanish localization patches.',url:'translations/index.html',art:'assets/chaos-head-noah-es.webp'},
  {id:'lab',num:'03',title:es?'Laboratorio':'Laboratory',desc:es?'Prototipos, ingeniería inversa y nuevas posibilidades.':'Prototypes, reverse engineering and new possibilities.',url:'vr/index.html#research'}];
  const recent=['chaos-child-steam-es','robotics-notes-elite-es','call_of_juarez_vr'].map(id=>projects.find(p=>p.repo===id&&p.version&&!p.private)).filter(Boolean);
- return `<section class="masthead"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>${es?'MODDING INDEPENDIENTE':'INDEPENDENT GAME MODDING'}</p><h1>${es?'Otra forma<br>de <em>jugar.</em>':'A different<br>way to <em>play.</em>'}</h1><p class="intro">${c.subtitle}</p><div class="actions"><a class="button primary" href="#catalog">${c.explore} ↓</a><a class="text-link" href="https://github.com/rubocopter">GitHub ↗</a></div></div><div class="masthead-side"><span class="coordinate">ONITAKU / RUBOCOPTER</span><div class="orbit" aria-hidden="true">O<span>.</span></div><div class="stats"><div><strong>${String(projects.length).padStart(2,'0')}</strong><span>${es?'proyectos':'projects'}</span></div><div><strong>${String(projects.filter(p=>p.version).length).padStart(2,'0')}</strong><span>${es?'publicados':'released'}</span></div></div></div></section>
+ return `<section class="masthead"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>${es?'MODDING INDEPENDIENTE':'INDEPENDENT GAME MODDING'}</p><h1>${es?'Otra forma<br>de <em>jugar.</em>':'A different<br>way to <em>play.</em>'}</h1><p class="intro">${c.subtitle}</p><div class="actions"><a class="button primary" href="#catalog">${c.explore} ↓</a><a class="text-link" href="https://github.com/rubocopter">GitHub ↗</a></div></div><div class="masthead-side"><div class="oni-identity"><span class="coordinate">ONI / OTAKU</span><span class="identity-kanji" lang="ja">鬼</span></div><div class="oni-emblem" aria-hidden="true"><img src="${prefix}assets/oni-mark.svg" width="64" height="64" alt=""></div><p class="identity-note">${es?'Folclore japonés. Curiosidad sin límites.':'Japanese folklore. Endless curiosity.'}</p><div class="stats"><div><strong>${String(projects.length).padStart(2,'0')}</strong><span>${es?'proyectos':'projects'}</span></div><div><strong>${String(projects.filter(p=>p.version).length).padStart(2,'0')}</strong><span>${es?'publicados':'released'}</span></div></div></div></section>
  <section class="spotlight tone-vr" aria-labelledby="spotlight-title"><a class="spotlight-art" href="${url}" aria-label="${escape(lead.title)}"><img src="${prefix}${coverPath(lead)}" alt="" fetchpriority="high"><span class="art-label">01 / VIRTUAL REALITY</span></a><div class="spotlight-copy"><p class="eyebrow">${es?'EN PRIMER PLANO':'IN THE SPOTLIGHT'} · ${status(lead,c)}</p><h2 id="spotlight-title">${escape(lead.title)}</h2><p>${escape(lead[lang])}</p><p class="tech">${escape(lead.tech)}</p><div class="actions"><a class="button primary" href="${url}">${es?'Descubrir el mod':'Explore the mod'} ↗</a><a class="text-link" href="${safeUrl(releaseUrl(lead))}">${c.download}</a></div></div></section>
  <section class="section" id="catalog" aria-labelledby="catalog-title"><div class="section-head"><div><p class="eyebrow">01 — 03 / ${es?'ÁREAS':'DISCIPLINES'}</p><h2 id="catalog-title">${es?'Tres formas de crear.':'Three ways to create.'}</h2></div></div><div class="discipline-grid">${areas2.map(a=>`<a class="discipline tone-${a.id}" href="${a.url}"><div class="discipline-art">${a.art?`<img src="${prefix}${a.art}" alt="" loading="lazy" decoding="async">`:'<div class="lab-art" aria-hidden="true">LAB.</div>'}<span class="art-label">${a.num} / ${projects.filter(p=>tone(p)===a.id).length} ${es?'PROYECTOS':'PROJECTS'}</span></div><div class="discipline-copy"><h3>${a.title}</h3><p>${a.desc}</p><span class="area-link">${es?'Explorar':'Explore'} <span aria-hidden="true">↗</span></span></div></a>`).join('')}</div></section>
  <section class="section" aria-labelledby="featured-title"><div class="section-head"><div><p class="eyebrow">${es?'SELECCIÓN':'SELECTED WORK'}</p><h2 id="featured-title">${es?'Proyectos destacados':'Featured projects'}</h2></div></div><div class="grid">${featured.slice(1).map(p=>card(p,lang,prefix)).join('\n')}</div></section>
@@ -106,7 +106,7 @@ const publicUrl = route => safeUrl(new URL(route.replace(/index\.html$/, ''), si
 function metadata(lang, route, title, description, prefix, image) {
   const other = lang === 'es' ? 'en' : 'es';
   const href = language => siteUrl ? publicUrl(localizedPath(language, route)) : prefix + localizedPath(language, route);
-  return `<meta name="description" content="${escape(description)}"><meta name="theme-color" content="#111317">
+  return `<meta name="description" content="${escape(description)}"><meta name="theme-color" content="#101216">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="${lang}" href="${href(lang)}">
 <link rel="alternate" hreflang="${other}" href="${href(other)}">
@@ -213,7 +213,7 @@ ${metadata(lang, route, fullTitle, area ? a[area.slug].description : c.descripti
 <link rel="stylesheet" href="${prefix}style.css"></head>
 <body class="${area ? 'page-catalog tone-' + area.slug : 'page-home'}">
 <a class="skip" href="#main">${c.skip}</a>
-<header><div class="container header-inner"><a class="brand" href="${level}index.html"><span class="mark" aria-hidden="true">O</span>ONITAKU</a>
+<header><div class="container header-inner"><a class="brand" href="${level}index.html"><img class="brand-mark" src="${prefix}assets/oni-mark.svg" width="42" height="42" alt=""><span class="brand-word">ONITAKU<span class="brand-dot">.</span></span></a>
 <nav aria-label="${lang === 'es' ? 'Navegación principal' : 'Main navigation'}">${nav}</nav>
 <a class="language" href="${alternate}" hreflang="${lang === 'es' ? 'en' : 'es'}" lang="${lang === 'es' ? 'en' : 'es'}">${c.lang}</a></div></header>
 <main id="main" class="container">
@@ -246,7 +246,7 @@ ${metadata(lang, projectPath(p), p.title + ' · Onitaku', p[lang], prefix, p.ima
 <link rel="stylesheet" href="${prefix}style.css"></head>
 <body class="page-project tone-${tone(p)}">
 <a class="skip" href="#main">${c.skip}</a>
-<header><div class="container header-inner"><a class="brand" href="${home}"><span class="mark" aria-hidden="true">O</span>ONITAKU</a>
+<header><div class="container header-inner"><a class="brand" href="${home}"><img class="brand-mark" src="${prefix}assets/oni-mark.svg" width="42" height="42" alt=""><span class="brand-word">ONITAKU<span class="brand-dot">.</span></span></a>
 <nav aria-label="${lang === 'es' ? 'Navegación principal' : 'Main navigation'}">${nav}</nav>
 <a class="language" href="${alternate}" hreflang="${other}" lang="${other}">${c.lang}</a></div></header>
 <main id="main" class="container project-page">
