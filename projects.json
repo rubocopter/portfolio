@@ -337,7 +337,9 @@
         "note": "The update may take longer because it reconstructs and verifies a resource file of approximately 2.26 GB."
       }
     },
-    "nexus": "https://www.nexusmods.com/chaosheadnoah/mods/1"
+    "nexus": "https://www.nexusmods.com/chaosheadnoah/mods/1",
+    "officialCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1961950/capsule_616x353.jpg?t=1715703386",
+    "coverSource": "https://store.steampowered.com/app/1961950/"
   },
   {
     "repo": "robotics-notes-elite-es",
@@ -379,7 +381,9 @@
         ],
         "note": "The stable release was verified in-game. Installation and restoration were tested with Committee of Zero 1.1.0."
       }
-    }
+    },
+    "officialCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1111380/capsule_616x353.jpg?t=1715703445",
+    "coverSource": "https://store.steampowered.com/app/1111380/"
   },
   {
     "repo": "LTR-Bridge",
@@ -473,14 +477,46 @@
     "repo": "chaos-child-steam-es",
     "slug": "chaos-child-es",
     "gallery": [
-      { "file": "chaos-child-es/aviso-ficcion.jpg", "es": "Aviso de ficción", "en": "Fiction disclaimer" },
-      { "file": "chaos-child-es/ayuda-controles.jpg", "es": "Ayuda de controles", "en": "Control guide" },
-      { "file": "chaos-child-es/dialogo-kurusu.jpg", "es": "Diálogo de Kurusu", "en": "Kurusu dialogue" },
-      { "file": "chaos-child-es/dialogo-miyashiro.jpg", "es": "Diálogo de Miyashiro", "en": "Miyashiro dialogue" },
-      { "file": "chaos-child-es/dialogo-tanaka.jpg", "es": "Diálogo de Tanaka", "en": "Tanaka dialogue" },
-      { "file": "chaos-child-es/historial.jpg", "es": "Historial de diálogo", "en": "Dialogue history" },
-      { "file": "chaos-child-es/tips.jpg", "es": "Glosario de términos", "en": "Tips glossary" },
-      { "file": "chaos-child-es/confirmacion-salida.jpg", "es": "Confirmación de salida", "en": "Exit confirmation" }
+      {
+        "file": "chaos-child-es/aviso-ficcion.jpg",
+        "es": "Aviso de ficción",
+        "en": "Fiction disclaimer"
+      },
+      {
+        "file": "chaos-child-es/ayuda-controles.jpg",
+        "es": "Ayuda de controles",
+        "en": "Control guide"
+      },
+      {
+        "file": "chaos-child-es/dialogo-kurusu.jpg",
+        "es": "Diálogo de Kurusu",
+        "en": "Kurusu dialogue"
+      },
+      {
+        "file": "chaos-child-es/dialogo-miyashiro.jpg",
+        "es": "Diálogo de Miyashiro",
+        "en": "Miyashiro dialogue"
+      },
+      {
+        "file": "chaos-child-es/dialogo-tanaka.jpg",
+        "es": "Diálogo de Tanaka",
+        "en": "Tanaka dialogue"
+      },
+      {
+        "file": "chaos-child-es/historial.jpg",
+        "es": "Historial de diálogo",
+        "en": "Dialogue history"
+      },
+      {
+        "file": "chaos-child-es/tips.jpg",
+        "es": "Glosario de términos",
+        "en": "Tips glossary"
+      },
+      {
+        "file": "chaos-child-es/confirmacion-salida.jpg",
+        "es": "Confirmación de salida",
+        "en": "Exit confirmation"
+      }
     ],
     "group": "translations",
     "series": "science-adventure",
@@ -520,7 +556,9 @@
         ],
         "note": "Installation was tested on a clean copy with Committee of Zero 2.2.0. Desinstalar.cmd restores CoZ files and preserves saved games. Run it from the Windows account that installed the translation."
       }
-    }
+    },
+    "officialCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/970570/capsule_616x353.jpg?t=1715703383",
+    "coverSource": "https://store.steampowered.com/app/970570/"
   },
   {
     "repo": "yakuza-kenzan-es",
@@ -533,13 +571,17 @@
     "en": "Spanish translation project for Yakuza Kenzan.",
     "detail": {
       "es": {
-        "features": ["Localización al castellano."],
+        "features": [
+          "Localización al castellano."
+        ],
         "requirements": "Requisitos y compatibilidad por confirmar.",
         "steps": [],
         "note": "Proyecto en desarrollo. Sin descarga pública."
       },
       "en": {
-        "features": ["Spanish localization."],
+        "features": [
+          "Spanish localization."
+        ],
         "requirements": "Requirements and compatibility to be confirmed.",
         "steps": [],
         "note": "Project in development. No public download."
@@ -557,13 +599,19 @@
     "en": "Spanish retranslation of the trilogy, using the original Japanese text as its source and aiming for fidelity to the original.",
     "detail": {
       "es": {
-        "features": ["Traducción directa del japonés al castellano.", "Fidelidad al sentido, tono y matices del texto original."],
+        "features": [
+          "Traducción directa del japonés al castellano.",
+          "Fidelidad al sentido, tono y matices del texto original."
+        ],
         "requirements": "Ediciones compatibles por confirmar.",
         "steps": [],
         "note": "Proyecto en desarrollo. Sin descarga pública."
       },
       "en": {
-        "features": ["Direct translation from Japanese into Spanish.", "Faithfulness to the meaning, tone and nuances of the original text."],
+        "features": [
+          "Direct translation from Japanese into Spanish.",
+          "Faithfulness to the meaning, tone and nuances of the original text."
+        ],
         "requirements": "Compatible editions to be confirmed.",
         "steps": [],
         "note": "Project in development. No public download."

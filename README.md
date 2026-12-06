@@ -49,4 +49,8 @@ Las fichas de `science-adventure` requieren `seriesOrder`, una posición única 
 
 ## Composición editorial
 
-La portada utiliza un proyecto principal, accesos a disciplinas, proyectos destacados y una selección de publicaciones. Las fichas incluyen navegación por contenidos y proyectos relacionados calculados desde el catálogo. Las portadas mantienen las imágenes locales sin recortar; cuando no existe una imagen se usa un bloque tipográfico. CHAOS;CHILD utiliza temporalmente una captura de diálogo. No se añaden recursos de terceros ni dependencias de navegador.
+La portada utiliza un proyecto principal, accesos a disciplinas, proyectos destacados y una selección de publicaciones. Las fichas incluyen navegación por contenidos y proyectos relacionados calculados desde el catálogo. Las portadas mantienen las imágenes locales sin recortar; cuando no existe una imagen se usa un bloque tipográfico.  No se añaden recursos de terceros ni dependencias de navegador.
+
+### Portadas oficiales de Science Adventure
+
+`officialCover` apunta a la cápsula promocional original de Steam (616 × 353) y `coverSource` a la ficha del juego. Se prioriza frente a la portada local y las capturas en catálogo, fichas, relacionados y novedades. Se conserva la imagen sin recortes y se solicita sin Referer. Los archivos se sirven desde el CDN de Steam; no se han descargado al repositorio. Los derechos corresponden a sus respectivos titulares.
