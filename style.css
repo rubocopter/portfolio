@@ -20,17 +20,8 @@ h1{font-size:clamp(3.2rem,7.2vw,7.25rem);font-weight:780;line-height:.96;letter-
 
 .art-credit{display:block;position:relative;padding:.45rem .8rem;border-top:1px solid var(--line);font-size:.72rem;color:var(--muted);text-decoration:underline;text-underline-offset:3px}.project-cover:not(.project-placeholder):after{pointer-events:none}.project-cover:has(.art-credit):after{bottom:42px}
 
-/* Shippori Mincho — display typography; functional text keeps its sans-serif stack. */
-:root{--display:"Shippori Mincho","Noto Serif JP","Yu Mincho",Georgia,serif}
-h1,h2,h3,.brand-word,.cover-title,.release-name strong,.related-copy strong,.project-placeholder strong{font-family:var(--display)}
-h1{font-weight:800;letter-spacing:-.045em;line-height:1.13}
-h2{font-weight:700;letter-spacing:-.035em;line-height:1.18}
-h3{font-weight:700;letter-spacing:-.02em;line-height:1.28}
-.masthead h1,.masthead-main h1{line-height:1.12;letter-spacing:-.045em}
-.project-hero h1{line-height:1.16;letter-spacing:-.04em}
-.spotlight-copy h2{line-height:1.15;letter-spacing:-.035em}
-.brand-word{font-weight:800;font-size:1.22rem;letter-spacing:.115em}
-.brand-mark{display:grid;place-items:center;font-family:var(--display);font-size:2rem;font-weight:800;line-height:1;color:var(--brand);letter-spacing:0}
-.oni-type>span{display:block;font-family:var(--display);font-weight:800;font-size:clamp(7rem,15vw,13.4rem);line-height:1.13;color:var(--brand);letter-spacing:0}
-.cover-title,.release-name strong,.related-copy strong{font-weight:700}
-@media(max-width:720px){.brand-word{font-size:1.05rem}.brand-mark{font-size:1.7rem}.oni-type>span{font-size:3.55rem}.masthead h1{line-height:1.12}}
+/* Shippori Mincho is reserved for the Japanese brand glyph. */
+:root{--oni-font:"Shippori Mincho","Noto Serif JP","Yu Mincho",serif}
+.brand-mark{display:grid;place-items:center;font-family:var(--oni-font);font-size:2rem;font-weight:800;line-height:1;color:var(--brand);letter-spacing:0}
+.oni-type>span{display:block;font-family:var(--oni-font);font-weight:800;font-size:clamp(7rem,15vw,13.4rem);line-height:1.13;color:var(--brand);letter-spacing:0}
+@media(max-width:720px){.brand-mark{font-size:1.7rem}.oni-type>span{font-size:3.55rem}}
