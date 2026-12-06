@@ -43,7 +43,7 @@ const areaCopy = {
 const areaPath = area => area.slug + '/index.html';
 const projectArea = p => areas.find(area => area.groups.includes(p.group));
 function areaNav(lang, prefix, active = '') {
-  return areas.map(area => `<a href="${prefix + areaPath(area)}"${active === area.slug ? ' aria-current="page"' : ''}>${areaCopy[lang][area.slug].title}</a>`).join('');
+  return areas.map(area => `<a href="${prefix + areaPath(area)}"${active === area.slug ? ' aria-current="page"' : ''}>${area.slug === 'vr' ? (lang === 'es' ? 'Realidad virtual' : 'Virtual reality') : areaCopy[lang][area.slug].title}</a>`).join('') + `<a href="${prefix}vr/index.html#research">Lab</a>`;
 }
 const copy = {
   es: {
@@ -51,8 +51,8 @@ const copy = {
     nav: ['Mods VR', 'Traducciones', 'Investigación', 'WIP', 'Traducciones en desarrollo'],
     intro: 'Otra forma de jugar.',
     subtitle: 'Realidad virtual, traducciones al castellano e investigación técnica. Proyectos independientes para explorar nuevas formas de disfrutar de los videojuegos.',
-    explore: 'Explorar proyectos', about: 'Sobre el proyecto',
-    aboutText: 'Onitaku / rubocopter. Desarrollo independiente de mods, localización de videojuegos y herramientas experimentales. El código, las instrucciones, los créditos y el soporte se mantienen en el repositorio de cada proyecto.',
+    explore: 'Explorar proyectos', about: 'Detrás de los proyectos',
+    aboutText: 'Soy Oni, también conocido como Onitaku (Oni + Otaku) y rubocopter en GitHub. Mi nombre nace del folclore japonés y de mi afición por su cultura. Desarrollo mods de realidad virtual, localizo videojuegos al castellano y experimento con nuevas formas de jugar. El código, las instrucciones, los créditos y el soporte se mantienen en el repositorio de cada proyecto.',
     section: ['Juegos clásicos y modernos adaptados a PC VR.', 'Parches de localización al castellano para juegos de PC.', 'Experimentos de renderizado y herramientas para futuros mods.', 'Prototipos y proyectos sin publicación pública. Su alcance y disponibilidad pueden cambiar.', 'Proyectos de localización en curso, todavía sin descarga pública.'],
     wip: 'En desarrollo', paused: 'Investigación pausada', unavailable: 'Sin descarga pública',
     download: 'Descargar', details: 'Detalles', website: 'Web del proyecto', research: 'En investigación', beta: 'Beta', footer: 'Proyectos no oficiales. Se requiere una copia legítima de cada juego. Las marcas y los derechos de los juegos pertenecen a sus respectivos titulares.',
@@ -63,8 +63,8 @@ const copy = {
     nav: ['VR mods', 'Translations', 'Research', 'WIP', 'Translations in development'],
     intro: 'A different way to play.',
     subtitle: 'Virtual reality, Spanish localizations and technical research. Independent projects exploring new ways to experience video games.',
-    explore: 'Explore projects', about: 'About the projects',
-    aboutText: 'Onitaku / rubocopter. Independent development of game mods, localizations and experimental tools. Code, instructions, credits and support are maintained in each project repository.',
+    explore: 'Explore projects', about: 'Behind the projects',
+    aboutText: 'I am Oni, also known as Onitaku (Oni + Otaku) and rubocopter on GitHub. My name draws on Japanese folklore and my interest in its culture. I develop virtual reality mods, localize games into Spanish and experiment with new ways to play. Code, instructions, credits and support are maintained in each project repository.',
     section: ['Classic and modern games adapted for PC VR.', 'Spanish localization patches for PC games.', 'Rendering experiments and tools for future mods.', 'Unreleased prototypes and projects. Scope and availability may change.', 'Ongoing localization projects with no public download yet.'],
     wip: 'In development', paused: 'Research paused', unavailable: 'No public download',
     download: 'Download', details: 'Details', website: 'Project website', research: 'Research', beta: 'Beta', footer: 'Unofficial projects. A legitimate copy of each game is required. Game trademarks and rights belong to their respective owners.',
@@ -86,12 +86,27 @@ const rightsPaths = {"call_of_juarez_vr":"COPYRIGHT_AND_REUSE.md","penumbra_vr_f
 const projectSlug = p => p.slug ?? p.repo;
 const projectPath = p => 'projects/' + projectSlug(p) + '/index.html';
 const coverPath = p => 'assets/' + p.repo + '.webp';
+function tone(p){return p.group==='vr'?'vr':p.group.startsWith('translations')?'translations':'lab'}
+function visual(p){return p.image?coverPath(p):p.gallery?.[0]?'assets/'+p.gallery[0].file:null}
+function homeContent(lang,prefix){
+ const es=lang==='es',c=copy[lang],url=projectPath(lead);
+ const areas2=[
+ {id:'vr',num:'01',title:es?'Realidad virtual':'Virtual reality',desc:es?'Campañas clásicas, manos en movimiento y mundos redescubiertos.':'Classic campaigns, tracked hands and rediscovered worlds.',url:'vr/index.html',art:coverPath(lead)},
+ {id:'translations',num:'02',title:es?'Traducciones':'Translations',desc:es?'Historias que cruzan fronteras. Parches al castellano.':'Stories across borders. Spanish localization patches.',url:'translations/index.html',art:'assets/chaos-head-noah-es.webp'},
+ {id:'lab',num:'03',title:es?'Laboratorio':'Laboratory',desc:es?'Prototipos, ingeniería inversa y nuevas posibilidades.':'Prototypes, reverse engineering and new possibilities.',url:'vr/index.html#research'}];
+ const recent=['chaos-child-steam-es','robotics-notes-elite-es','call_of_juarez_vr'].map(id=>projects.find(p=>p.repo===id&&p.version&&!p.private)).filter(Boolean);
+ return `<section class="masthead"><div><p class="eyebrow"><span class="signal" aria-hidden="true"></span>${es?'MODDING INDEPENDIENTE':'INDEPENDENT GAME MODDING'}</p><h1>${es?'Otra forma<br>de <em>jugar.</em>':'A different<br>way to <em>play.</em>'}</h1><p class="intro">${c.subtitle}</p><div class="actions"><a class="button primary" href="#catalog">${c.explore} ↓</a><a class="text-link" href="https://github.com/rubocopter">GitHub ↗</a></div></div><div class="masthead-side"><div class="oni-identity"><span class="coordinate">ONI / OTAKU</span><span class="identity-kanji" lang="ja">鬼</span></div><div class="oni-emblem" aria-hidden="true"><img src="${prefix}assets/oni-mark.svg" width="64" height="64" alt=""></div><p class="identity-note">${es?'Folclore japonés. Curiosidad sin límites.':'Japanese folklore. Endless curiosity.'}</p><div class="stats"><div><strong>${String(projects.length).padStart(2,'0')}</strong><span>${es?'proyectos':'projects'}</span></div><div><strong>${String(projects.filter(p=>p.version).length).padStart(2,'0')}</strong><span>${es?'publicados':'released'}</span></div></div></div></section>
+ <section class="spotlight tone-vr" aria-labelledby="spotlight-title"><a class="spotlight-art" href="${url}" aria-label="${escape(lead.title)}"><img src="${prefix}${coverPath(lead)}" alt="" fetchpriority="high"><span class="art-label">01 / VIRTUAL REALITY</span></a><div class="spotlight-copy"><p class="eyebrow">${es?'EN PRIMER PLANO':'IN THE SPOTLIGHT'} · ${status(lead,c)}</p><h2 id="spotlight-title">${escape(lead.title)}</h2><p>${escape(lead[lang])}</p><p class="tech">${escape(lead.tech)}</p><div class="actions"><a class="button primary" href="${url}">${es?'Descubrir el mod':'Explore the mod'} ↗</a><a class="text-link" href="${safeUrl(releaseUrl(lead))}">${c.download}</a></div></div></section>
+ <section class="section" id="catalog" aria-labelledby="catalog-title"><div class="section-head"><div><p class="eyebrow">01 — 03 / ${es?'ÁREAS':'DISCIPLINES'}</p><h2 id="catalog-title">${es?'Tres formas de crear.':'Three ways to create.'}</h2></div></div><div class="discipline-grid">${areas2.map(a=>`<a class="discipline tone-${a.id}" href="${a.url}"><div class="discipline-art">${a.art?`<img src="${prefix}${a.art}" alt="" loading="lazy" decoding="async">`:'<div class="lab-art" aria-hidden="true">LAB.</div>'}<span class="art-label">${a.num} / ${projects.filter(p=>tone(p)===a.id).length} ${es?'PROYECTOS':'PROJECTS'}</span></div><div class="discipline-copy"><h3>${a.title}</h3><p>${a.desc}</p><span class="area-link">${es?'Explorar':'Explore'} <span aria-hidden="true">↗</span></span></div></a>`).join('')}</div></section>
+ <section class="section" aria-labelledby="featured-title"><div class="section-head"><div><p class="eyebrow">${es?'SELECCIÓN':'SELECTED WORK'}</p><h2 id="featured-title">${es?'Proyectos destacados':'Featured projects'}</h2></div></div><div class="grid">${featured.slice(1).map(p=>card(p,lang,prefix)).join('\n')}</div></section>
+ <section class="section" aria-labelledby="release-title"><div class="section-head"><div><p class="eyebrow">${es?'PUBLICACIONES':'RELEASES'}</p><h2 id="release-title">${es?'Recién publicados':'Recent releases'}</h2></div><p>${es?'Una selección de las últimas incorporaciones.':'A selection of recent additions.'}</p></div><div class="release-list">${recent.map(p=>`<a class="release-row tone-${tone(p)}" href="${projectPath(p)}"><span class="release-kind">${tone(p)==='vr'?'VR':es?'ES / Traducción':'ES / Translation'}</span><strong>${escape(p.title)}</strong><span class="version">${escape(p.version)}</span><span aria-hidden="true">↗</span></a>`).join('')}</div></section>`;
+}
 const localizedPath = (lang, route) => (lang === 'en' ? 'en/' : '') + route;
 const publicUrl = route => safeUrl(new URL(route.replace(/index\.html$/, ''), siteUrl).href);
 function metadata(lang, route, title, description, prefix, image) {
   const other = lang === 'es' ? 'en' : 'es';
   const href = language => siteUrl ? publicUrl(localizedPath(language, route)) : prefix + localizedPath(language, route);
-  return `<meta name="description" content="${escape(description)}"><meta name="theme-color" content="#111317">
+  return `<meta name="description" content="${escape(description)}"><meta name="theme-color" content="#101216">
 <link rel="icon" href="${prefix}assets/favicon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="${lang}" href="${href(lang)}">
 <link rel="alternate" hreflang="${other}" href="${href(other)}">
@@ -145,10 +160,11 @@ if (!lead || featured.some(p => !p.image || !p.version || p.private)) {
 }
 function card(p, lang, prefix, pagePrefix = '') {
   const c = copy[lang], repo = base + p.repo;
-  const cover = p.image ? `<img src="${prefix}${coverPath(p)}" alt="" loading="lazy" decoding="async">` : '';
+  const art = visual(p);
+  const cover = art ? `<img src="${prefix}${art}" alt="" loading="lazy" decoding="async">` : '';
   const version = status(p, c);
   const release = p.version ? `<a class="button primary" href="${safeUrl(repo + '/releases/tag/' + p.version)}">${c.download}</a>` : '';
-  return `<article class="card ${p.image ? 'has-cover' : 'no-cover'}">
+  return `<article class="card tone-${tone(p)} ${art ? 'has-cover' : 'no-cover'}">
     <a class="cover" href="${pagePrefix + projectPath(p)}" aria-label="${escape(p.title)}">${cover}<span class="cover-title">${escape(p.title)}</span></a>
     <div class="card-body"><div class="meta"><span>${escape(p.tech)}</span><span class="version ${p.beta || isWip(p) ? 'beta' : ''}">${version}</span></div>
     <h3><a href="${pagePrefix + projectPath(p)}">${escape(p.title)}</a></h3><p>${escape(p[lang])}</p>
@@ -181,7 +197,7 @@ function page(lang, area = null) {
     const guide = id === 'science-adventure' ? (lang === 'es'
       ? '<a class="text-link" href="https://sciadvseri.es/es/entries/">Guía de la saga</a>'
       : '<a class="text-link" href="https://sciadvseri.es/entries/">Series guide</a>') : '';
-    return `<section class="section" id="${id}" aria-labelledby="${id}-title">
+    return `<section class="section catalog-group ${id === 'research' || id === 'wip' ? 'tone-lab' : area.slug === 'translations' ? 'tone-translations' : 'tone-vr'}" id="${id}" aria-labelledby="${id}-title">
     <div class="section-head"><h2 id="${id}-title">${title}</h2>${description ? `<p>${description}</p>` : guide}</div>
     <div class="grid ${id}">${section.projects.map(p => card(p, lang, prefix, level)).join('\n')}</div>
   </section>`;
@@ -189,25 +205,20 @@ function page(lang, area = null) {
   const title = area ? a[area.slug].title : (lang === 'es' ? 'Proyectos' : 'Projects');
   const route = area ? areaPath(area) : 'index.html';
   const fullTitle = area ? 'Onitaku — ' + title : (lang === 'es' ? 'Onitaku — Mods VR, traducciones y herramientas' : 'Onitaku — VR mods, translations and tools');
-  const gateways = areas.map(item => `<a class="area-card" href="${areaPath(item)}">
-  <div class="area-card-body"><span class="area-count">${projects.filter(p => item.groups.includes(p.group)).length} ${a.count}</span><h3>${a[item.slug].title}</h3><p>${a[item.slug].description}</p><span class="area-link">${a.browse} <span aria-hidden="true">↗</span></span></div></a>`).join('\n');
   return `<!doctype html>
 <html lang="${lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escape(fullTitle)}</title>
 ${metadata(lang, route, fullTitle, area ? a[area.slug].description : c.description, prefix, area ? 'assets/' + area.image : coverPath(lead))}
 <link rel="stylesheet" href="${prefix}style.css"></head>
-<body>
+<body class="${area ? 'page-catalog tone-' + area.slug : 'page-home'}">
 <a class="skip" href="#main">${c.skip}</a>
-<header><div class="container header-inner"><a class="brand" href="${level}index.html"><span class="mark" aria-hidden="true">O</span>ONITAKU</a>
+<header><div class="container header-inner"><a class="brand" href="${level}index.html"><img class="brand-mark" src="${prefix}assets/oni-mark.svg" width="42" height="42" alt=""><span class="brand-word">ONITAKU<span class="brand-dot">.</span></span></a>
 <nav aria-label="${lang === 'es' ? 'Navegación principal' : 'Main navigation'}">${nav}</nav>
 <a class="language" href="${alternate}" hreflang="${lang === 'es' ? 'en' : 'es'}" lang="${lang === 'es' ? 'en' : 'es'}">${c.lang}</a></div></header>
 <main id="main" class="container">
-${area ? `<section class="area-hero"${area.slug === 'translations' ? ' id="translations"' : ''}><a class="text-link" href="${level}index.html">${a.back}</a><h1>${title}</h1><p class="intro">${a[area.slug].description}</p>${catalog.length > 1 ? `<div class="actions">${catalog.map(section => `<a class="button" href="#${section.id}">${section.title}</a>`).join('')}</div>` : ''}</section>
-${sections}` : `<section class="area-hero home-hero"><div class="home-copy"><p class="eyebrow">ONITAKU / RUBOCOPTER</p><h1>${c.intro}</h1><p class="intro">${c.subtitle}</p><div class="actions"><a class="button primary" href="#catalog">${c.explore}</a><a class="button" href="https://github.com/rubocopter">GitHub</a><a class="button" href="${safeUrl(nexusProfile)}">Nexus Mods</a></div></div>
-<a class="home-feature" href="${projectPath(lead)}"><img src="${prefix}${coverPath(lead)}" alt="" fetchpriority="high"><div class="home-feature-body"><div class="meta"><span class="feature-label">${a.lead}</span><span class="version">${status(lead, c)}</span></div><h2>${escape(lead.title)}</h2><p>${escape(lead[lang])}</p><span class="area-link">${c.details} <span aria-hidden="true">↗</span></span></div></a></section>
-<section class="section featured-section" aria-labelledby="featured-title"><div class="section-head"><h2 id="featured-title">${a.featured}</h2></div><div class="grid featured-grid">${featured.slice(1).map(p => card(p, lang, prefix)).join('\n')}</div></section>
-<section class="section catalog-section" id="catalog" aria-labelledby="catalog-title"><div class="section-head"><h2 id="catalog-title">${a.catalog}</h2></div><div class="area-grid">${gateways}</div></section>`}
+${area ? `<section class="area-hero"${area.slug === 'translations' ? ' id="translations"' : ''}><a class="text-link" href="${level}index.html">${a.back}</a><p class="eyebrow">${area.slug === 'vr' ? '01 / VR + LAB' : '02 / LOCALIZATION'}</p><h1>${title}</h1><p class="intro">${a[area.slug].description}</p>${catalog.length > 1 ? `<div class="actions">${catalog.map(section => `<a class="button" href="#${section.id}">${section.title}</a>`).join('')}</div>` : ''}</section>
+${sections}` : homeContent(lang, prefix)}
 <section class="about" aria-labelledby="about-title"><div><h2 id="about-title">${c.about}</h2><p>${c.aboutText}</p></div><div class="actions"><a class="button primary" href="https://ko-fi.com/onitaku">${c.support}</a><a class="button" href="https://github.com/rubocopter">GitHub</a><a class="button" href="${safeUrl(nexusProfile)}">Nexus Mods</a></div></section>
 </main><footer class="container"><p>${c.footer}</p><p>Onitaku · rubocopter · <a href="${prefix}derechos.html#${lang}">${lang === 'es' ? 'Derechos y créditos' : 'Rights and credits'}</a></p></footer>
 </body></html>\n`;
@@ -225,6 +236,7 @@ function projectPage(p, lang) {
   const version = status(p, c);
   const download = p.private ? `<span class="project-unavailable">${c.unavailable}</span>` : p.version ? `<a class="button primary" href="${safeUrl(downloadUrl(p))}">${c.download} ${escape(p.version)}</a><a class="button" href="${safeUrl(releaseUrl(p))}">${labels.releaseNotes}</a>` : `<a class="button primary" href="${safeUrl(repo)}">${labels.research}</a>`;
   const installation = d.steps.length ? `<section class="project-section"><h2>${labels.install}</h2><ol class="project-steps">${d.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol></section>` : '';
+  const art = visual(p);
   const gallery = p.gallery?.length ? `<section class="project-section project-gallery" aria-labelledby="gallery-title"><h2 id="gallery-title">${areaCopy[lang].gallery}</h2><div class="project-gallery-grid">${p.gallery.map(item => `<figure><a href="${prefix}assets/${escape(item.file)}"><img src="${prefix}assets/${escape(item.file)}" alt="${escape(item[lang])}" loading="lazy" decoding="async"></a><figcaption>${escape(item[lang])}</figcaption></figure>`).join('')}</div></section>` : '';
   return `<!doctype html>
 <html lang="${lang}">
@@ -232,23 +244,24 @@ function projectPage(p, lang) {
 <title>${escape(p.title)} · Onitaku</title>
 ${metadata(lang, projectPath(p), p.title + ' · Onitaku', p[lang], prefix, p.image ? coverPath(p) : p.gallery?.[0] ? 'assets/' + p.gallery[0].file : null)}
 <link rel="stylesheet" href="${prefix}style.css"></head>
-<body>
+<body class="page-project tone-${tone(p)}">
 <a class="skip" href="#main">${c.skip}</a>
-<header><div class="container header-inner"><a class="brand" href="${home}"><span class="mark" aria-hidden="true">O</span>ONITAKU</a>
+<header><div class="container header-inner"><a class="brand" href="${home}"><img class="brand-mark" src="${prefix}assets/oni-mark.svg" width="42" height="42" alt=""><span class="brand-word">ONITAKU<span class="brand-dot">.</span></span></a>
 <nav aria-label="${lang === 'es' ? 'Navegación principal' : 'Main navigation'}">${nav}</nav>
 <a class="language" href="${alternate}" hreflang="${other}" lang="${other}">${c.lang}</a></div></header>
 <main id="main" class="container project-page">
 <a class="text-link project-back" href="${areaLink}">${labels.back} / ${areaCopy[lang][area.slug].title}</a>
-<section class="project-hero ${p.image ? 'project-has-cover' : ''}">
+<section class="project-hero ${art ? 'project-has-cover' : 'project-no-cover'}">
 <div class="project-hero-copy"><p class="eyebrow">${c.nav[groups.indexOf(p.group)]} · ${version}</p>
 <h1>${escape(p.title)}</h1><p class="intro">${escape(p[lang])}</p>
 <div class="actions">${download}${p.private || !p.version ? '' : `<a class="button" href="${safeUrl(repo)}">GitHub</a>`}${p.nexus ? `<a class="button" href="${safeUrl(p.nexus)}">Nexus Mods</a>` : ''}</div>
 <p class="project-meta">${escape(p.tech)}${p.version ? ' · ' + escape(p.detail.asset) : ''}</p></div>
-${p.image ? `<div class="project-cover"><img src="${prefix}assets/${escape(p.repo)}.webp" alt="" fetchpriority="high"></div>` : ''}
+${art ? `<div class="project-cover"><img src="${prefix}${art}" alt="" fetchpriority="high"></div>` : `<div class="project-cover project-placeholder" aria-hidden="true">${tone(p) === 'translations' ? 'ES.' : 'LAB.'}</div>`}
 </section>
 <section class="project-section project-overview"><div><h2>${isWip(p) ? (lang === 'es' ? 'Alcance del proyecto' : 'Project scope') : labels.features}</h2><ul class="project-features">${d.features.map(f => `<li>${escape(f)}</li>`).join('')}</ul></div><aside class="project-requirements"><h2>${p.group === 'wip' ? (lang === 'es' ? 'Entorno de desarrollo' : 'Development environment') : labels.requirements}</h2><p>${escape(d.requirements)}</p></aside></section>
 ${installation}
 ${gallery}
+${p.repo === 'penumbra_vr_framework' ? `<section class="project-section"><h2>${lang === 'es' ? 'El mod en movimiento' : 'The mod in action'}</h2><p>${lang === 'es' ? 'Primeros 18 minutos de Overture en VR.' : 'The first 18 minutes of Overture in VR.'}</p><div class="actions"><a class="button" href="https://www.youtube.com/watch?v=dc90jlH-tp0">${lang === 'es' ? 'Ver gameplay en YouTube' : 'Watch gameplay on YouTube'} ↗</a></div></section>` : ''}
 <section class="project-section"><h2>${labels.status}</h2><p>${escape(d.note)}</p></section>
 ${p.private ? '' : `<section class="project-section"><h2>${labels.docs}</h2><div class="actions">
 <a class="button" href="${safeUrl(repo)}">${labels.github}</a>
@@ -275,5 +288,11 @@ for (const lang of ['es', 'en']) {
     await mkdir(path.dirname(output), { recursive: true });
     await writeFile(output, projectPage(p, lang));
   }
+}
+if (siteUrl) {
+ const routes = ['index.html', ...areas.map(areaPath), ...projects.map(projectPath)];
+ const urls = ['es', 'en'].flatMap(lang => routes.map(route => publicUrl(localizedPath(lang, route))));
+ urls.push(publicUrl('derechos.html'));
+ await writeFile(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(url => '  <url><loc>' + url + '</loc></url>').join('\n') + '\n</urlset>\n');
 }
 console.log('Generated 2 portfolio pages, 4 area pages and ' + projects.length * 2 + ' project pages.');

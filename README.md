@@ -38,3 +38,7 @@ node build.mjs
 Los créditos, licencias, requisitos y soporte de cada mod o traducción se mantienen en su propio repositorio.
 
 El aviso bilingüe del portfolio se mantiene en `derechos.html`. El generador añade un enlace desde todas las páginas y conserva los enlaces específicos a las licencias o avisos de cada proyecto publicado.
+
+## Identidad visual
+
+Onitaku combina Oni (鬼, folclore japonés) y Otaku. El emblema geométrico original se mantiene en `assets/oni-mark.svg`, con una variante en `assets/favicon.svg`. La paleta de marca usa obsidiana, marfil y bermellón; los acentos de VR, traducciones y laboratorio siguen siendo independientes. No se requieren fuentes remotas ni imágenes de terceros para el logotipo. La selección de publicaciones recientes es editorial y se actualiza en el generador.
