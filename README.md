@@ -14,7 +14,7 @@ Abre `index.html` o sirve el directorio con un servidor HTTP estático. La porta
 
 ## Actualización del catálogo
 
-Edita `projects.json` y vuelve a ejecutar el comando. Cada entrada contiene la categoría, el repositorio público, las descripciones en ambos idiomas y, cuando existe, el identificador de la release. El objeto `detail` contiene las características, requisitos, pasos de instalación y estado de compatibilidad por idioma, y `asset` identifica el archivo principal de la release. Actualiza la versión y el nombre del archivo cuando publiques una nueva, y comprueba que las instrucciones siguen vigentes. Las imágenes de `assets/` proceden de las cabeceras públicas de los respectivos proyectos, indicadas por `image` en el catálogo.
+Edita `projects.json` y vuelve a ejecutar el comando. Cada entrada contiene la categoría, el repositorio público, las descripciones en ambos idiomas y, cuando existe, el identificador de la release. El objeto `detail` contiene las características, requisitos, pasos de instalación y estado de compatibilidad por idioma, y `asset` identifica el archivo principal de la release. Actualiza la versión y el nombre del archivo cuando publiques una nueva, y comprueba que las instrucciones siguen vigentes. El campo opcional `statusLabel` permite mostrar un estado específico en español e inglés para fichas sin versión. Las imágenes de `assets/` proceden de las cabeceras públicas de los respectivos proyectos, indicadas por `image` en el catálogo.
 
 En cada traducción, `series` indica la saga con una clave de `translationSeries` en `build.mjs`. Usa `independent` para juegos independientes. Si cambia el repositorio de una ficha ya publicada, conserva su dirección mediante el campo opcional `slug`.
 

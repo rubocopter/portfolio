@@ -210,6 +210,51 @@
     "coverSource": "https://store.steampowered.com/app/3844740/"
   },
   {
+    "repo": "gunman-contracts-stand-alone-es",
+    "group": "translations",
+    "series": "independent",
+    "title": "Gunman Contracts: Stand Alone",
+    "tech": "PC · Windows · MelonLoader",
+    "es": "Traducción al castellano de menús, opciones, tutoriales, galería de tiro, diálogos y textos de misión.",
+    "en": "Spanish localization of menus, options, tutorials, shooting range, dialogue and mission text.",
+    "detail": {
+      "es": {
+        "features": [
+          "Traducción de menús, ajustes, tutoriales, galería de tiro, diálogos y textos de misión.",
+          "Archivo de idioma adaptado a la plantilla v1 de Universal Translation Framework.",
+          "Distribución de un único languages.txt. El juego y las dependencias se obtienen por separado."
+        ],
+        "requirements": "Gunman Contracts: Stand Alone para PC, MelonLoader 0.7.x y Universal Translation Framework (plantilla v1).",
+        "steps": [
+          "Cierra el juego y localiza la carpeta UserData dentro de la instalación.",
+          "Instala MelonLoader 0.7.x y Universal Translation Framework siguiendo las instrucciones de sus autores.",
+          "Haz una copia de seguridad del archivo UserData/languages.txt que ya exista.",
+          "Descarga languages.txt desde el repositorio y cópialo en UserData. Si el framework ofrece un selector, elige Español."
+        ],
+        "note": "Se ha aplicado una primera pasada editorial a parte de las cadenas. La revisión contextual completa y la validación dentro del juego siguen pendientes. El archivo está preparado para la plantilla v1 del framework."
+      },
+      "en": {
+        "features": [
+          "Spanish text for menus, settings, tutorials, shooting range, dialogue and mission text.",
+          "Language file adapted to Universal Translation Framework template v1.",
+          "Single-file languages.txt distribution. The game and dependencies are obtained separately."
+        ],
+        "requirements": "Gunman Contracts: Stand Alone for PC, MelonLoader 0.7.x and Universal Translation Framework (template v1).",
+        "steps": [
+          "Close the game and locate the UserData folder in the installation directory.",
+          "Install MelonLoader 0.7.x and Universal Translation Framework by following their authors’ instructions.",
+          "Back up the existing UserData/languages.txt file.",
+          "Download languages.txt from the repository and copy it into UserData. Select Español in the framework selector if one is available."
+        ],
+        "note": "An initial editorial pass has been applied to part of the strings. Full contextual review and in-game validation are still pending. The file targets framework template v1."
+      }
+    },
+    "statusLabel": {
+      "es": "Revisión editorial",
+      "en": "Editorial review"
+    }
+  },
+  {
     "repo": "fatal-frame-mol-es-release",
     "group": "translations",
     "series": "fatal-frame",
