@@ -82,6 +82,7 @@ const projectCopy = {
   es: { back: 'Todos los proyectos', features: 'Qué incluye', requirements: 'Requisitos', install: 'Instalación', status: 'Compatibilidad y estado', docs: 'Documentación y soporte', issues: 'Informar de un problema', releases: 'Todas las versiones', releaseNotes: 'Notas de la versión', research: 'Consultar el proyecto', github: 'Repositorio en GitHub' },
   en: { back: 'All projects', features: 'Features', requirements: 'Requirements', install: 'Installation', status: 'Compatibility and status', docs: 'Documentation and support', issues: 'Report an issue', releases: 'All releases', releaseNotes: 'Release notes', research: 'Explore the project', github: 'GitHub repository' }
 };
+const rightsPaths = {"call_of_juarez_vr":"COPYRIGHT_AND_REUSE.md","penumbra_vr_framework":"COPYING","crisol-vr":"THIRD_PARTY_NOTICES.md","boltgun-vr":"COPYRIGHT_AND_REUSE.md","LTR-Bridge":"LICENSE","chaos-head-noah-es":"DERECHOS_Y_REUTILIZACION.md","chaos-child-steam-es":"DERECHOS_Y_REUTILIZACION.md","robotics-notes-elite-es":"DERECHOS_Y_REUTILIZACION.md","fatal-frame-mol-es-release":"DERECHOS_Y_REUTILIZACION.md","fatal-frame-mobw-es-release":"DERECHOS_Y_REUTILIZACION.md","i-am-your-beast-vr-es":"README.md"};
 const projectSlug = p => p.slug ?? p.repo;
 const projectPath = p => 'projects/' + projectSlug(p) + '/index.html';
 const coverPath = p => 'assets/' + p.repo + '.webp';
@@ -208,7 +209,7 @@ ${sections}` : `<section class="area-hero home-hero"><div class="home-copy"><p c
 <section class="section featured-section" aria-labelledby="featured-title"><div class="section-head"><h2 id="featured-title">${a.featured}</h2></div><div class="grid featured-grid">${featured.slice(1).map(p => card(p, lang, prefix)).join('\n')}</div></section>
 <section class="section catalog-section" id="catalog" aria-labelledby="catalog-title"><div class="section-head"><h2 id="catalog-title">${a.catalog}</h2></div><div class="area-grid">${gateways}</div></section>`}
 <section class="about" aria-labelledby="about-title"><div><h2 id="about-title">${c.about}</h2><p>${c.aboutText}</p></div><div class="actions"><a class="button primary" href="https://ko-fi.com/onitaku">${c.support}</a><a class="button" href="https://github.com/rubocopter">GitHub</a><a class="button" href="${safeUrl(nexusProfile)}">Nexus Mods</a></div></section>
-</main><footer class="container"><p>${c.footer}</p><p>Onitaku · rubocopter</p></footer>
+</main><footer class="container"><p>${c.footer}</p><p>Onitaku · rubocopter · <a href="${prefix}derechos.html#${lang}">${lang === 'es' ? 'Derechos y créditos' : 'Rights and credits'}</a></p></footer>
 </body></html>\n`;
 }
 function projectPage(p, lang) {
@@ -251,12 +252,13 @@ ${gallery}
 <section class="project-section"><h2>${labels.status}</h2><p>${escape(d.note)}</p></section>
 ${p.private ? '' : `<section class="project-section"><h2>${labels.docs}</h2><div class="actions">
 <a class="button" href="${safeUrl(repo)}">${labels.github}</a>
+${rightsPaths[p.repo] ? `<a class="button" href="${safeUrl(repo + '/blob/HEAD/' + rightsPaths[p.repo])}">${lang === 'es' ? 'Derechos y licencias' : 'Rights and licenses'}</a>` : ''}
 ${p.version ? `<a class="button" href="${safeUrl(repo + '/releases')}">${labels.releases}</a>` : ''}
 <a class="button" href="${safeUrl(repo + '/issues')}">${labels.issues}</a>
 ${p.homepage ? `<a class="button" href="${safeUrl(p.homepage)}">${c.website}</a>` : ''}
 ${p.nexus ? `<a class="button" href="${safeUrl(p.nexus)}">Nexus Mods</a>` : ''}
 <a class="button" href="https://ko-fi.com/onitaku">${c.support}</a></div></section>`}
-</main><footer class="container"><p>${c.footer}</p><p>Onitaku · rubocopter</p></footer>
+</main><footer class="container"><p>${c.footer}</p><p>Onitaku · rubocopter · <a href="${prefix}derechos.html#${lang}">${lang === 'es' ? 'Derechos y créditos' : 'Rights and credits'}</a></p></footer>
 </body></html>\n`;
 }
 await mkdir(path.join(root, 'en'), { recursive: true });
