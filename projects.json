@@ -166,48 +166,9 @@
     }
   },
   {
-    "repo": "robotics-notes-elite-es",
-    "group": "translations",
-    "title": "ROBOTICS;NOTES ELITE",
-    "version": "v1.0.0",
-    "tech": "Steam · CoZ 1.1.0",
-    "es": "Traducción al castellano de ROBOTICS;NOTES ELITE para Steam, con instalador gráfico.",
-    "en": "Spanish translation of ROBOTICS;NOTES ELITE for Steam, with a graphical installer.",
-    "detail": {
-      "asset": "ROBOTICS-NOTES-ELITE-ES-v1.0.0.zip",
-      "es": {
-        "features": [
-          "Localización al castellano para la edición de Steam.",
-          "Instalador gráfico con detección de las bibliotecas de Steam y comprobación de archivos.",
-          "Copia de respaldo para restaurar los archivos anteriores con Desinstalar.cmd."
-        ],
-        "requirements": "ROBOTICS;NOTES ELITE para Steam en Windows y el parche 1.1.0 de Committee of Zero instalado previamente.",
-        "steps": [
-          "Instala el parche 1.1.0 de Committee of Zero y cierra el juego.",
-          "Descarga y extrae el ZIP completo. Abre Instalar.cmd.",
-          "Confirma la carpeta detectada o selecciona la que contiene Game.exe. Pulsa Instalar y, cuando termine, inicia el juego desde Steam."
-        ],
-        "note": "La versión estable se confirmó dentro del juego. La instalación y la restauración se verificaron con Committee of Zero 1.1.0."
-      },
-      "en": {
-        "features": [
-          "Spanish localization for the Steam edition.",
-          "Graphical installer with Steam library detection and file validation.",
-          "Backup that can be restored using Desinstalar.cmd."
-        ],
-        "requirements": "ROBOTICS;NOTES ELITE for Steam on Windows with Committee of Zero patch 1.1.0 already installed.",
-        "steps": [
-          "Install Committee of Zero patch 1.1.0 and close the game.",
-          "Download and extract the complete ZIP. Run Instalar.cmd.",
-          "Confirm the detected folder or select the one containing Game.exe. Choose Instalar (Install) and launch the game from Steam once installation is complete."
-        ],
-        "note": "The stable release was verified in-game. Installation and restoration were tested with Committee of Zero 1.1.0."
-      }
-    }
-  },
-  {
     "repo": "i-am-your-beast-vr-es",
     "group": "translations",
+    "series": "independent",
     "title": "I AM YOUR BEAST VR",
     "version": "v1.0.0",
     "homepage": "https://rubocopter.github.io/i-am-your-beast-vr-es/",
@@ -249,6 +210,7 @@
   {
     "repo": "fatal-frame-mol-es-release",
     "group": "translations",
+    "series": "fatal-frame",
     "title": "Fatal Frame: Mask of the Lunar Eclipse",
     "version": "v1.0.0",
     "image": "assets/banner/fatal-frame-mol-es.jpg",
@@ -291,6 +253,7 @@
   {
     "repo": "fatal-frame-mobw-es-release",
     "group": "translations",
+    "series": "fatal-frame",
     "title": "Fatal Frame: Maiden of Black Water",
     "version": "v0.1.0",
     "beta": true,
@@ -335,6 +298,7 @@
     "repo": "chaos-head-noah-es",
     "featured": true,
     "group": "translations",
+    "series": "science-adventure",
     "title": "CHAOS;HEAD NOAH",
     "version": "v1.1.0",
     "image": "assets/banner/noah-castellano.png",
@@ -373,6 +337,47 @@
       }
     },
     "nexus": "https://www.nexusmods.com/chaosheadnoah/mods/1"
+  },
+  {
+    "repo": "robotics-notes-elite-es",
+    "group": "translations",
+    "series": "science-adventure",
+    "title": "ROBOTICS;NOTES ELITE",
+    "version": "v1.0.0",
+    "tech": "Steam · CoZ 1.1.0",
+    "es": "Traducción al castellano de ROBOTICS;NOTES ELITE para Steam, con instalador gráfico.",
+    "en": "Spanish translation of ROBOTICS;NOTES ELITE for Steam, with a graphical installer.",
+    "detail": {
+      "asset": "ROBOTICS-NOTES-ELITE-ES-v1.0.0.zip",
+      "es": {
+        "features": [
+          "Localización al castellano para la edición de Steam.",
+          "Instalador gráfico con detección de las bibliotecas de Steam y comprobación de archivos.",
+          "Copia de respaldo para restaurar los archivos anteriores con Desinstalar.cmd."
+        ],
+        "requirements": "ROBOTICS;NOTES ELITE para Steam en Windows y el parche 1.1.0 de Committee of Zero instalado previamente.",
+        "steps": [
+          "Instala el parche 1.1.0 de Committee of Zero y cierra el juego.",
+          "Descarga y extrae el ZIP completo. Abre Instalar.cmd.",
+          "Confirma la carpeta detectada o selecciona la que contiene Game.exe. Pulsa Instalar y, cuando termine, inicia el juego desde Steam."
+        ],
+        "note": "La versión estable se confirmó dentro del juego. La instalación y la restauración se verificaron con Committee of Zero 1.1.0."
+      },
+      "en": {
+        "features": [
+          "Spanish localization for the Steam edition.",
+          "Graphical installer with Steam library detection and file validation.",
+          "Backup that can be restored using Desinstalar.cmd."
+        ],
+        "requirements": "ROBOTICS;NOTES ELITE for Steam on Windows with Committee of Zero patch 1.1.0 already installed.",
+        "steps": [
+          "Install Committee of Zero patch 1.1.0 and close the game.",
+          "Download and extract the complete ZIP. Run Instalar.cmd.",
+          "Confirm the detected folder or select the one containing Game.exe. Choose Instalar (Install) and launch the game from Steam once installation is complete."
+        ],
+        "note": "The stable release was verified in-game. Installation and restoration were tested with Committee of Zero 1.1.0."
+      }
+    }
   },
   {
     "repo": "LTR-Bridge",
@@ -463,7 +468,8 @@
     "private": true
   },
   {
-    "repo": "chaos-child-es",
+    "repo": "chaos-child-steam-es",
+    "slug": "chaos-child-es",
     "gallery": [
       { "file": "chaos-child-es/aviso-ficcion.jpg", "es": "Aviso de ficción", "en": "Fiction disclaimer" },
       { "file": "chaos-child-es/ayuda-controles.jpg", "es": "Ayuda de controles", "en": "Control guide" },
@@ -474,30 +480,49 @@
       { "file": "chaos-child-es/tips.jpg", "es": "Glosario de términos", "en": "Tips glossary" },
       { "file": "chaos-child-es/confirmacion-salida.jpg", "es": "Confirmación de salida", "en": "Exit confirmation" }
     ],
-    "group": "translations-wip",
-    "private": true,
+    "group": "translations",
+    "series": "science-adventure",
     "title": "CHAOS;CHILD",
-    "tech": "ES",
-    "es": "Proyecto de traducción al castellano de la novela visual CHAOS;CHILD.",
-    "en": "Spanish translation project for the visual novel CHAOS;CHILD.",
+    "version": "v1.0.0",
+    "tech": "Steam · CoZ 2.2.0",
+    "es": "Traducción al castellano para Steam que incluye el guion, elementos de la interfaz, gráficos y subtítulos de determinados vídeos.",
+    "en": "Spanish translation for Steam covering the script, interface elements, graphics, and subtitles for selected videos.",
     "detail": {
+      "asset": "CHAOS-CHILD-ES-v1.0.0.zip",
       "es": {
-        "features": ["Localización al castellano."],
-        "requirements": "Ediciones compatibles por confirmar.",
-        "steps": [],
-        "note": "Proyecto en desarrollo. Sin descarga pública."
+        "features": [
+          "Localización al castellano del guion, la interfaz y recursos gráficos.",
+          "Subtítulos en castellano para determinados vídeos.",
+          "Instalador gráfico con detección de Steam y comprobación SHA-256 de los archivos de CoZ."
+        ],
+        "requirements": "CHAOS;CHILD para Steam en Windows y el parche 2.2.0 de Committee of Zero instalado previamente.",
+        "steps": [
+          "Instala el parche 2.2.0 de Committee of Zero para Steam y cierra el juego y su lanzador.",
+          "Descarga y extrae el ZIP completo. Abre Instalar.cmd.",
+          "Confirma la carpeta del juego o búscala con Examinar. Pulsa Instalar y, cuando termine, inicia CHAOS;CHILD desde Steam."
+        ],
+        "note": "La instalación se probó en una copia limpia con Committee of Zero 2.2.0. Desinstalar.cmd restaura los archivos de CoZ y conserva las partidas guardadas. Ejecútalo con el mismo usuario de Windows que instaló la traducción."
       },
       "en": {
-        "features": ["Spanish localization."],
-        "requirements": "Compatible editions to be confirmed.",
-        "steps": [],
-        "note": "Project in development. No public download."
+        "features": [
+          "Spanish localization of the script, interface elements, and graphics.",
+          "Spanish subtitles for selected videos.",
+          "Graphical installer with Steam detection and SHA-256 verification of CoZ files."
+        ],
+        "requirements": "CHAOS;CHILD for Steam on Windows with Committee of Zero patch 2.2.0 already installed.",
+        "steps": [
+          "Install Committee of Zero patch 2.2.0 for Steam, then close the game and its launcher.",
+          "Download and extract the complete ZIP. Run Instalar.cmd.",
+          "Confirm the game folder or find it using Examinar (Browse). Choose Instalar (Install) and launch CHAOS;CHILD from Steam when installation is complete."
+        ],
+        "note": "Installation was tested on a clean copy with Committee of Zero 2.2.0. Desinstalar.cmd restores CoZ files and preserves saved games. Run it from the Windows account that installed the translation."
       }
     }
   },
   {
     "repo": "yakuza-kenzan-es",
     "group": "translations-wip",
+    "series": "like-a-dragon",
     "private": true,
     "title": "Yakuza Kenzan",
     "tech": "ES",
@@ -521,6 +546,7 @@
   {
     "repo": "phoenix-wright-ace-attorney-trilogy-es",
     "group": "translations-wip",
+    "series": "ace-attorney",
     "private": true,
     "title": "Phoenix Wright: Ace Attorney Trilogy",
     "tech": "JA → ES",

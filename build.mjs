@@ -17,6 +17,13 @@ const areas = [
   { slug: 'vr', groups: ['vr', 'research', 'wip'], image: 'call_of_juarez_vr.webp' },
   { slug: 'translations', groups: ['translations', 'translations-wip'], image: 'fatal-frame-mol-es-release.webp' }
 ];
+const translationSeries = {
+  'science-adventure': { title: 'Science Adventure' },
+  'fatal-frame': { title: 'Fatal Frame / Project Zero' },
+  'ace-attorney': { title: 'Ace Attorney' },
+  'like-a-dragon': { title: 'Yakuza / Like a Dragon' },
+  independent: { es: 'Juegos independientes', en: 'Standalone games' }
+};
 const areaCopy = {
   es: {
     vr: { title: 'Mods VR y herramientas', description: 'Adaptaciones de juegos a realidad virtual, herramientas de desarrollo, investigación y proyectos en curso.' },
@@ -75,7 +82,8 @@ const projectCopy = {
   es: { back: 'Todos los proyectos', features: 'Qué incluye', requirements: 'Requisitos', install: 'Instalación', status: 'Compatibilidad y estado', docs: 'Documentación y soporte', issues: 'Informar de un problema', releases: 'Todas las versiones', releaseNotes: 'Notas de la versión', research: 'Consultar el proyecto', github: 'Repositorio en GitHub' },
   en: { back: 'All projects', features: 'Features', requirements: 'Requirements', install: 'Installation', status: 'Compatibility and status', docs: 'Documentation and support', issues: 'Report an issue', releases: 'All releases', releaseNotes: 'Release notes', research: 'Explore the project', github: 'GitHub repository' }
 };
-const projectPath = p => 'projects/' + p.repo + '/index.html';
+const projectSlug = p => p.slug ?? p.repo;
+const projectPath = p => 'projects/' + projectSlug(p) + '/index.html';
 const coverPath = p => 'assets/' + p.repo + '.webp';
 const localizedPath = (lang, route) => (lang === 'en' ? 'en/' : '') + route;
 const publicUrl = route => safeUrl(new URL(route.replace(/index\.html$/, ''), siteUrl).href);
@@ -104,10 +112,14 @@ const releaseUrl = p => base + p.repo + '/releases/tag/' + p.version;
 const downloadUrl = p => base + p.repo + '/releases/download/' + p.version + '/' + p.detail.asset;
 const status = (p, c) => p.paused ? c.paused : isWip(p) ? c.wip : p.version ? escape(p.version) + (p.beta ? ' · ' + c.beta : '') : c.research;
 for (const p of projects) {
-  if (!/^[\w.-]+$/.test(p.repo) || ids.has(p.repo) || !groups.includes(p.group) || !p.title || !p.es || !p.en || !p.tech) {
+  const slug = projectSlug(p);
+  if (!/^[\w-][\w.-]*$/.test(p.repo) || !/^[\w-][\w.-]*$/.test(slug) || ids.has(slug) || !groups.includes(p.group) || !p.title || !p.es || !p.en || !p.tech) {
     throw new Error('Invalid project: ' + JSON.stringify(p));
   }
-  ids.add(p.repo);
+  ids.add(slug);
+  if (projectArea(p).slug === 'translations' && !Object.hasOwn(translationSeries, p.series)) {
+    throw new Error('Invalid translation series: ' + p.repo);
+  }
   if (p.version && !/^v\d[\w.-]*$/.test(p.version)) throw new Error('Invalid release: ' + p.version);
   if (p.private && (p.version || p.homepage || !isWip(p))) throw new Error('Private WIP cannot expose releases or homepage: ' + p.repo);
   if (p.nexus && (p.private || !/^https:\/\/www\.nexusmods\.com\/[a-z0-9]+\/mods\/\d+$/.test(p.nexus))) throw new Error('Invalid public Nexus Mods URL: ' + p.repo);
@@ -142,16 +154,35 @@ function card(p, lang, prefix, pagePrefix = '') {
     <div class="actions">${release}<a class="button" href="${pagePrefix + projectPath(p)}">${c.details}</a>${p.nexus ? `<a class="button" href="${safeUrl(p.nexus)}">Nexus Mods</a>` : ''}</div></div>
   </article>`;
 }
+function catalogSections(area, lang) {
+  if (area.slug === 'translations') {
+    const translations = projects.filter(p => area.groups.includes(p.group));
+    return Object.entries(translationSeries).map(([id, series]) => ({
+      id, title: series[lang] ?? series.title, projects: translations.filter(p => p.series === id)
+    })).filter(section => section.projects.length);
+  }
+  return area.groups.map(id => {
+    const index = groups.indexOf(id);
+    return {
+      id, title: copy[lang].nav[index], description: copy[lang].section[index],
+      projects: projects.filter(p => p.group === id)
+    };
+  });
+}
 function page(lang, area = null) {
   const c = copy[lang], a = areaCopy[lang], level = area ? '../' : './';
   const prefix = lang === 'en' ? (area ? '../../' : '../') : level;
   const alternate = prefix + (lang === 'es' ? 'en/' : '') + (area ? areaPath(area) : 'index.html');
   const nav = areaNav(lang, level, area?.slug);
-  const sections = (area?.groups || []).map(group => {
-    const i = groups.indexOf(group);
-    return `<section class="section" id="${group}" aria-labelledby="${group}-title">
-    <div class="section-head"><h2 id="${group}-title">${c.nav[i]}</h2><p>${c.section[i]}</p></div>
-    <div class="grid ${group}">${projects.filter(p => p.group === group).map(p => card(p, lang, prefix, level)).join('\n')}</div>
+  const catalog = area ? catalogSections(area, lang) : [];
+  const sections = catalog.map(section => {
+    const { id, title, description } = section;
+    const guide = id === 'science-adventure' ? (lang === 'es'
+      ? '<a class="text-link" href="https://sciadvseri.es/es/entries/">Guía de la saga</a>'
+      : '<a class="text-link" href="https://sciadvseri.es/entries/">Series guide</a>') : '';
+    return `<section class="section" id="${id}" aria-labelledby="${id}-title">
+    <div class="section-head"><h2 id="${id}-title">${title}</h2>${description ? `<p>${description}</p>` : guide}</div>
+    <div class="grid ${id}">${section.projects.map(p => card(p, lang, prefix, level)).join('\n')}</div>
   </section>`;
   }).join('\n');
   const title = area ? a[area.slug].title : (lang === 'es' ? 'Proyectos' : 'Projects');
@@ -171,7 +202,7 @@ ${metadata(lang, route, fullTitle, area ? a[area.slug].description : c.descripti
 <nav aria-label="${lang === 'es' ? 'Navegación principal' : 'Main navigation'}">${nav}</nav>
 <a class="language" href="${alternate}" hreflang="${lang === 'es' ? 'en' : 'es'}" lang="${lang === 'es' ? 'en' : 'es'}">${c.lang}</a></div></header>
 <main id="main" class="container">
-${area ? `<section class="area-hero"><a class="text-link" href="${level}index.html">${a.back}</a><h1>${title}</h1><p class="intro">${a[area.slug].description}</p>${area.groups.length > 1 ? `<div class="actions">${area.groups.map(group => `<a class="button" href="#${group}">${c.nav[groups.indexOf(group)]}</a>`).join('')}</div>` : ''}</section>
+${area ? `<section class="area-hero"${area.slug === 'translations' ? ' id="translations"' : ''}><a class="text-link" href="${level}index.html">${a.back}</a><h1>${title}</h1><p class="intro">${a[area.slug].description}</p>${catalog.length > 1 ? `<div class="actions">${catalog.map(section => `<a class="button" href="#${section.id}">${section.title}</a>`).join('')}</div>` : ''}</section>
 ${sections}` : `<section class="area-hero home-hero"><div class="home-copy"><p class="eyebrow">ONITAKU / RUBOCOPTER</p><h1>${c.intro}</h1><p class="intro">${c.subtitle}</p><div class="actions"><a class="button primary" href="#catalog">${c.explore}</a><a class="button" href="https://github.com/rubocopter">GitHub</a><a class="button" href="${safeUrl(nexusProfile)}">Nexus Mods</a></div></div>
 <a class="home-feature" href="${projectPath(lead)}"><img src="${prefix}${coverPath(lead)}" alt="" fetchpriority="high"><div class="home-feature-body"><div class="meta"><span class="feature-label">${a.lead}</span><span class="version">${status(lead, c)}</span></div><h2>${escape(lead.title)}</h2><p>${escape(lead[lang])}</p><span class="area-link">${c.details} <span aria-hidden="true">↗</span></span></div></a></section>
 <section class="section featured-section" aria-labelledby="featured-title"><div class="section-head"><h2 id="featured-title">${a.featured}</h2></div><div class="grid featured-grid">${featured.slice(1).map(p => card(p, lang, prefix)).join('\n')}</div></section>
@@ -189,7 +220,7 @@ function projectPage(p, lang) {
   const repo = base + p.repo;
   const area = projectArea(p);
   const nav = areaNav(lang, '../../');
-  const areaLink = '../../' + areaPath(area) + '#' + p.group;
+  const areaLink = '../../' + areaPath(area) + '#' + (p.series ?? p.group);
   const version = status(p, c);
   const download = p.private ? `<span class="project-unavailable">${c.unavailable}</span>` : p.version ? `<a class="button primary" href="${safeUrl(downloadUrl(p))}">${c.download} ${escape(p.version)}</a><a class="button" href="${safeUrl(releaseUrl(p))}">${labels.releaseNotes}</a>` : `<a class="button primary" href="${safeUrl(repo)}">${labels.research}</a>`;
   const installation = d.steps.length ? `<section class="project-section"><h2>${labels.install}</h2><ol class="project-steps">${d.steps.map(step => `<li>${escape(step)}</li>`).join('')}</ol></section>` : '';
