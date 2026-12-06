@@ -41,4 +41,4 @@ El aviso bilingüe del portfolio se mantiene en `derechos.html`. El generador a�
 
 ## Identidad visual
 
-Onitaku combina Oni (鬼, folclore japonés) y Otaku. El emblema geométrico original se mantiene en `assets/oni-mark.svg`, con una variante en `assets/favicon.svg`. La paleta de marca usa obsidiana, marfil y bermellón; los acentos de VR, traducciones y laboratorio siguen siendo independientes. No se requieren fuentes remotas ni imágenes de terceros para el logotipo. La selección de publicaciones recientes es editorial y se actualiza en el generador.
+La marca tipográfica se mantiene en `assets/oni-mark.svg` y `assets/favicon.svg`. El glifo 鬼 está convertido a contorno vectorial a partir de Noto Serif CJK JP Bold (SIL Open Font License 1.1); no se distribuye el archivo de fuente. La paleta de marca usa obsidiana, marfil y bermellón; los acentos de VR, traducciones y laboratorio son independientes. La selección de publicaciones recientes es editorial y se actualiza en el generador.
