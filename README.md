@@ -28,12 +28,21 @@ El catálogo inicial se verificó contra GitHub el 4 de diciembre de 2026.
 
 Los HTML generados y sus recursos están listos para un alojamiento estático, como GitHub Pages desde la raíz de la rama de publicación. Las rutas relativas permiten utilizar un dominio o una subruta. La publicación y el repositorio remoto se configuran aparte.
 
-Cuando conozcas la URL pública definitiva, indica la raíz HTTPS antes de generar la web para incluir enlaces canónicos y vistas previas al compartir:
+La URL canónica predeterminada es `https://rubocopter.github.io/`. El generador produce los metadatos de compartir y el sitemap para esa raíz. Para usar otra raíz de publicación puedes sobrescribir `SITE_URL`:
 
 ```powershell
-$env:SITE_URL = 'https://example.com/portfolio/'
+$env:SITE_URL = 'https://rubocopter.github.io/'
 node build.mjs
 ```
+
+### Migración a la raíz de GitHub Pages
+
+- Renombrar el repositorio a `rubocopter.github.io` en Settings → General (conserva el historial).
+- En Settings → Pages, usar Deploy from a branch, `main`, `/(root)`. No se necesita un workflow personalizado ni un dominio adicional.
+- Las páginas antiguas bajo `/portfolio/` tienen redirecciones HTML generadas a las rutas nuevas (conservan consultas y fragmentos mediante JavaScript). Los recursos siguen utilizando enlaces relativos. Las URLs directas antiguas de imágenes no se garantizan. El sitemap solo incluye las rutas canónicas.
+- No crear otro repositorio llamado `portfolio` si se quieren mantener los redirects de GitHub al repositorio renombrado.
+- Si existe una copia local: `git remote set-url origin https://github.com/rubocopter/rubocopter.github.io.git`.
+- Confirmar que la raíz y una selección de fichas antiguas y nuevas responden después de publicar Pages.
 
 Los créditos, licencias, requisitos y soporte de cada mod o traducción se mantienen en su propio repositorio.
 

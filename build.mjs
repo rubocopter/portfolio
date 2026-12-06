@@ -6,7 +6,7 @@ const root = path.dirname(fileURLToPath(import.meta.url));
 const projects = JSON.parse(await readFile(path.join(root, 'projects.json'), 'utf8'));
 const base = 'https://github.com/rubocopter/';
 const nexusProfile = 'https://www.nexusmods.com/profile/onitaku/mods';
-const configuredUrl = process.env.SITE_URL;
+const configuredUrl = process.env.SITE_URL ?? 'https://rubocopter.github.io/';
 const siteUrl = configuredUrl ? new URL(configuredUrl.endsWith('/') ? configuredUrl : configuredUrl + '/') : null;
 if (siteUrl && (siteUrl.protocol !== 'https:' || siteUrl.search || siteUrl.hash || siteUrl.username || siteUrl.password)) {
   throw new Error('SITE_URL must be an HTTPS site root without credentials, query or fragment.');
@@ -311,5 +311,20 @@ if (siteUrl) {
  const urls = ['es', 'en'].flatMap(lang => routes.map(route => publicUrl(localizedPath(lang, route))));
  urls.push(publicUrl('derechos.html'));
  await writeFile(path.join(root, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls.map(url => '  <url><loc>' + url + '</loc></url>').join('\n') + '\n</urlset>\n');
+}
+// GitHub does not redirect renamed project-site URLs. Keep the former public
+// HTML routes as lightweight migration redirects when publishing at the user root.
+if (siteUrl?.href === 'https://rubocopter.github.io/') {
+  const routes = ['index.html', ...areas.map(areaPath), ...projects.map(projectPath)];
+  const legacyRoutes = ['es', 'en'].flatMap(lang => routes.map(route => ({lang, route:localizedPath(lang, route)})));
+  legacyRoutes.push({lang:'es',route:'derechos.html'});
+  for (const {lang, route} of legacyRoutes) {
+    const target = publicUrl(route);
+    const file = path.join(root, 'portfolio', route);
+    const label = lang === 'en' ? 'This page has moved. Continue to the new address.' : 'Esta página se ha trasladado. Continúa a la nueva dirección.';
+    await mkdir(path.dirname(file), {recursive:true});
+    await writeFile(file, `<!doctype html>
+<html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Onitaku — ${lang === 'en' ? 'Page moved' : 'Página trasladada'}</title><link rel="canonical" href="${target}"><meta name="robots" content="noindex,follow"><meta http-equiv="refresh" content="0;url=${target}"><script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script></head><body><p><a href="${target}">${label}</a></p></body></html>\n`);
+  }
 }
 console.log('Generated 2 portfolio pages, 4 area pages and ' + projects.length * 2 + ' project pages.');
