@@ -211,6 +211,8 @@
   },
   {
     "repo": "gunman-contracts-stand-alone-es",
+    "officialCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2421750/ec505c7ceaac442bcfdb8566a269a2a62d1ccf38/capsule_616x353.jpg?t=1789059640",
+    "coverSource": "https://store.steampowered.com/app/2421750/",
     "group": "translations",
     "series": "independent",
     "title": "Gunman Contracts: Stand Alone",
