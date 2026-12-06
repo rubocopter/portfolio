@@ -57,4 +57,4 @@ La portada utiliza un proyecto principal, accesos a disciplinas, proyectos desta
 
 ### Resto de portadas
 
-I AM YOUR BEAST VR, Armored Core VI y Ace Attorney usan las cápsulas de Steam. Kenzan utiliza la portada japonesa publicada por Ryu Ga Gotoku Studio en X y Resident Evil 2 utiliza el arte promocional reproducido en IMDb. `localCover` permite usar un SVG local; LTR Bridge incorpora una portada vectorial conceptual (no una captura ni una prueba de resultados). Las fichas WIP enlazan únicamente al origen público de la ilustración, no al repositorio privado. Las portadas externas dependen de sus respectivos servidores.
+I AM YOUR BEAST VR, Armored Core VI y Ace Attorney usan las cápsulas de Steam. Kenzan utiliza la imagen facilitada por el autor del portfolio desde SteamGridDB y Resident Evil 2 utiliza el arte promocional reproducido en IMDb. `localCover` permite usar un SVG local; LTR Bridge incorpora una portada vectorial conceptual (no una captura ni una prueba de resultados). Las fichas WIP enlazan únicamente al origen público de la ilustración, no al repositorio privado. Las portadas externas dependen de sus respectivos servidores.
