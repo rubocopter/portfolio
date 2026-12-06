@@ -36,3 +36,5 @@ node build.mjs
 ```
 
 Los créditos, licencias, requisitos y soporte de cada mod o traducción se mantienen en su propio repositorio.
+
+El aviso bilingüe del portfolio se mantiene en `derechos.html`. El generador añade un enlace desde todas las páginas y conserva los enlaces específicos a las licencias o avisos de cada proyecto publicado.
