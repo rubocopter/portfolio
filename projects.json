@@ -615,30 +615,45 @@
     "coverSource": "https://store.steampowered.com/app/970570/"
   },
   {
-    "repo": "yakuza-kenzan-es",
-    "group": "translations-wip",
+    "repo": "kenzan-es-release",
+    "slug": "yakuza-kenzan-es",
+    "group": "translations",
     "series": "like-a-dragon",
-    "private": true,
     "title": "Yakuza Kenzan",
-    "tech": "ES",
-    "es": "Proyecto de traducción al castellano de Yakuza Kenzan.",
-    "en": "Spanish translation project for Yakuza Kenzan.",
+    "version": "v0.1.0-rc.1",
+    "beta": true,
+    "tech": "Kenzan Recomp · Windows x64",
+    "es": "Traducción al castellano de Yakuza Kenzan para Kenzan Recomp en Windows.",
+    "en": "Castilian Spanish translation of Yakuza Kenzan for Kenzan Recomp on Windows.",
     "detail": {
+      "asset": "Kenzan_ES_0.1.0-rc.1_Windows_x64.zip",
       "es": {
         "features": [
-          "Localización al castellano."
+          "Subtítulos, diálogos, menús, mapas y cartelas de capítulo en castellano.",
+          "Instalador con comprobación del parche inglés y restauración de los EBOOT anteriores."
         ],
-        "requirements": "Requisitos y compatibilidad por confirmar.",
-        "steps": [],
-        "note": "Proyecto en desarrollo. Sin descarga pública."
+        "requirements": "Windows x64, copia japonesa BLJM60064 v1.00, Kenzan Recomp V1.1.0 y el parche inglés de majDima (Patch 15) aplicado.",
+        "steps": [
+          "Instala el juego y aplica el Patch 15 desde Kenzan Launcher. Deja English seleccionado.",
+          "Cierra el juego y el launcher. Extrae el ZIP completo y abre Kenzan_ES_Setup.exe.",
+          "Selecciona la carpeta de Recomp y pulsa Comprobar. Si la verificación es correcta, pulsa Instalar Kenzan ES.",
+          "Abre Recomp, elige 60 o 120 FPS y deja Kenzan_ES activo en Mods."
+        ],
+        "note": "Versión preliminar. Se comprobaron la instalación y la restauración con el parche inglés fusionado o separado. La campaña completa sigue pendiente de revisión en juego."
       },
       "en": {
         "features": [
-          "Spanish localization."
+          "Subtitles, dialogue, menus, maps and chapter title cards in Castilian Spanish.",
+          "Installer that verifies the English patch and can restore the previous EBOOT files."
         ],
-        "requirements": "Requirements and compatibility to be confirmed.",
-        "steps": [],
-        "note": "Project in development. No public download."
+        "requirements": "Windows x64, a Japanese BLJM60064 v1.00 copy, Kenzan Recomp V1.1.0 and majDima’s English Patch 15 applied in Recomp.",
+        "steps": [
+          "Install the game and apply English Patch 15 through Kenzan Launcher. Keep English selected.",
+          "Close the game and launcher. Extract the full ZIP and run Kenzan_ES_Setup.exe.",
+          "Select the Recomp folder and click Comprobar (Check). When validation succeeds, click Instalar Kenzan ES.",
+          "Open Recomp, choose 60 or 120 FPS and keep Kenzan_ES enabled in Mods."
+        ],
+        "note": "Pre-release. Installation and restoration were checked with both merged and separate English patch layouts. Full-campaign testing in-game is still pending."
       }
     },
     "officialCover": "https://cdn2.steamgriddb.com/thumb/3b8bd20e50aea15ded3bf5f1d36e3565.jpg",
