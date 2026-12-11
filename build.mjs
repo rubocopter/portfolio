@@ -167,6 +167,9 @@ for (const p of projects) {
     const d = p.detail[lang];
     if (!d || !d.features?.length || !d.requirements || !d.note || !Array.isArray(d.steps) || (p.version && !d.steps.length)) throw new Error('Incomplete project page: ' + p.repo + ' / ' + lang);
   }
+  if (p.video && (p.private || !/^[A-Za-z0-9_-]{11}$/.test(p.video.youtubeId) || !p.video.es || !p.video.en)) {
+    throw new Error('Invalid project video: ' + p.repo);
+  }
   for (const item of p.gallery || []) {
     if (!/^[\w-]+(?:\/[\w-]+)*\.(?:jpg|jpeg|png|webp)$/.test(item.file) || !item.es || !item.en) {
       throw new Error('Invalid gallery image: ' + p.repo);
@@ -256,6 +259,8 @@ function projectPage(p, lang) {
   const art = visual(p);
   const related = projects.filter(q => q !== p && (p.series ? q.series === p.series : q.group === p.group)).sort((a,b) => p.series === 'science-adventure' ? a.seriesOrder-b.seriesOrder : 0).slice(0,3);
   const gallery = p.gallery?.length ? `<section class="project-section project-gallery" id="gallery" aria-labelledby="gallery-title"><h2 id="gallery-title">${areaCopy[lang].gallery}</h2><div class="project-gallery-grid">${p.gallery.map(item => `<figure><a href="${prefix}assets/${escape(item.file)}"><img src="${prefix}assets/${escape(item.file)}" alt="${escape(item[lang])}" loading="lazy" decoding="async"></a><figcaption>${escape(item[lang])}</figcaption></figure>`).join('')}</div></section>` : '';
+  const videoLabel = lang === 'es' ? 'Vídeo' : 'Video';
+  const video = p.video ? `<section class="project-section project-video" id="video" aria-labelledby="video-title"><h2 id="video-title">${videoLabel}</h2><iframe src="https://www.youtube-nocookie.com/embed/${p.video.youtubeId}" title="${escape(p.video[lang])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><div class="actions"><a class="button" href="https://www.youtube.com/watch?v=${p.video.youtubeId}">${lang === 'es' ? 'Ver en YouTube' : 'Watch on YouTube'} ↗</a></div></section>` : '';
   return `<!doctype html>
 <html lang="${lang}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -277,10 +282,10 @@ ${metadata(lang, projectPath(p), p.title + ' · Onitaku', p[lang], prefix, art)}
 <div class="project-facts"><div><span>${lang === 'es' ? 'PLATAFORMA / TECNOLOGÍA' : 'PLATFORM / TECHNOLOGY'}</span><strong>${escape(p.tech)}</strong></div><div><span>${lang === 'es' ? 'ESTADO' : 'STATUS'}</span><strong>${version}</strong></div>${p.version?`<div class="project-file"><span>${lang === 'es' ? 'ARCHIVO' : 'FILE'}</span><strong ${releaseAttrs(p,'asset')} data-release-asset="${escape(p.detail.asset)}">${lang === 'es' ? 'Consultar la release' : 'See release'}</strong></div>`:''}</div></div>
 ${art ? `<div class="project-cover"><img src="${imageHref(prefix, art)}" referrerpolicy="no-referrer" alt="" fetchpriority="high">${p.coverSource ? `<a class="art-credit" href="${safeUrl(p.coverSource)}">${projectSlug(p) === 'yakuza-kenzan-es' ? 'SteamGridDB ↗' : lang === 'es' ? 'Arte del juego original ↗' : 'Original game artwork ↗'}</a>` : ''}</div>` : `<div class="project-cover project-placeholder" aria-hidden="true"><span>${tone(p) === 'translations' ? 'ES.' : 'LAB.'}</span><strong>${escape(p.title)}</strong></div>`}
 </section>
-<nav class="section-nav project-nav" aria-label="${lang === 'es' ? 'Contenido del proyecto' : 'Project contents'}"><a href="#overview">${isWip(p) ? (lang === 'es' ? 'Alcance' : 'Scope') : labels.features}</a>${d.steps.length ? `<a href="#installation">${labels.install}</a>` : ''}${p.gallery?.length ? `<a href="#gallery">${areaCopy[lang].gallery}</a>` : ''}<a href="#compatibility">${labels.status}</a>${p.private ? '' : `<a href="#support">${labels.docs}</a>`}</nav>
+<nav class="section-nav project-nav" aria-label="${lang === 'es' ? 'Contenido del proyecto' : 'Project contents'}"><a href="#overview">${isWip(p) ? (lang === 'es' ? 'Alcance' : 'Scope') : labels.features}</a>${d.steps.length ? `<a href="#installation">${labels.install}</a>` : ''}${p.gallery?.length ? `<a href="#gallery">${areaCopy[lang].gallery}</a>` : ''}${p.video ? `<a href="#video">${videoLabel}</a>` : ''}<a href="#compatibility">${labels.status}</a>${p.private ? '' : `<a href="#support">${labels.docs}</a>`}</nav>
 <section class="project-section project-overview" id="overview"><div><h2>${isWip(p) ? (lang === 'es' ? 'Alcance del proyecto' : 'Project scope') : labels.features}</h2><ul class="project-features">${d.features.map(f => `<li>${escape(f)}</li>`).join('')}</ul></div><aside class="project-requirements"><h2>${p.group === 'wip' ? (lang === 'es' ? 'Entorno de desarrollo' : 'Development environment') : labels.requirements}</h2><p>${escape(d.requirements)}</p></aside></section>
 ${installation}
-${gallery}
+${gallery}${video ? `\n${video}` : ''}
 ${p.repo === 'penumbra_vr_framework' ? `<section class="project-section"><h2>${lang === 'es' ? 'El mod en movimiento' : 'The mod in action'}</h2><p>${lang === 'es' ? 'Primeros 18 minutos de Overture en VR.' : 'The first 18 minutes of Overture in VR.'}</p><div class="actions"><a class="button" href="https://www.youtube.com/watch?v=dc90jlH-tp0">${lang === 'es' ? 'Ver gameplay en YouTube' : 'Watch gameplay on YouTube'} ↗</a></div></section>` : ''}
 <section class="project-section" id="compatibility"><h2>${labels.status}</h2><p>${escape(d.note)}</p></section>
 ${p.private ? '' : `<section class="project-section" id="support"><h2>${labels.docs}</h2><div class="actions">

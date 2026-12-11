@@ -530,6 +530,11 @@
   {
     "repo": "chaos-child-steam-es",
     "slug": "chaos-child-es",
+    "video": {
+      "youtubeId": "bViuIf7UEXY",
+      "es": "CHAOS;CHILD: demostración de la traducción al castellano",
+      "en": "CHAOS;CHILD: Spanish translation demonstration"
+    },
     "gallery": [
       {
         "file": "chaos-child-es/aviso-ficcion.jpg",

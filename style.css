@@ -25,3 +25,5 @@ h1{font-size:clamp(3.2rem,7.2vw,7.25rem);font-weight:780;line-height:.96;letter-
 .brand-mark{display:grid;place-items:center;font-family:var(--oni-font);font-size:2rem;font-weight:800;line-height:1;color:var(--brand);letter-spacing:0}
 .oni-type>span{display:block;font-family:var(--oni-font);font-weight:800;font-size:clamp(7rem,15vw,13.4rem);line-height:1.13;color:var(--brand);letter-spacing:0}
 @media(max-width:720px){.brand-mark{font-size:1.7rem}.oni-type>span{font-size:3.55rem}}
+
+.project-video iframe{display:block;width:100%;aspect-ratio:16/9;height:auto;border:1px solid var(--line);background:#0a0c0f}.project-video .actions{margin-top:1rem}
