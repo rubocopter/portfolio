@@ -625,40 +625,46 @@
     "group": "translations",
     "series": "like-a-dragon",
     "title": "Yakuza Kenzan",
-    "version": "v0.1.0-rc.1",
+    "version": "v0.1.0-rc.3",
     "beta": true,
     "tech": "Kenzan Recomp · Windows x64",
     "es": "Traducción al castellano de Yakuza Kenzan para Kenzan Recomp en Windows.",
     "en": "Castilian Spanish translation of Yakuza Kenzan for Kenzan Recomp on Windows.",
     "detail": {
-      "asset": "Kenzan_ES_0.1.0-rc.1_Windows_x64.zip",
+      "asset": "Kenzan_ES_0.1.0-rc.3_Windows_x64.zip",
       "es": {
         "features": [
           "Subtítulos, diálogos, menús, mapas y cartelas de capítulo en castellano.",
-          "Instalador con comprobación del parche inglés y restauración de los EBOOT anteriores."
+          "Shippori Mincho en cinemáticas, opciones de diálogo y menús de pausa, incluidos Mapa, Equipo, Aptitudes y Logros.",
+          "Instalación y actualización en la misma carpeta de Recomp, con respaldo del motor oficial y los EBOOT."
         ],
-        "requirements": "Windows x64, copia japonesa BLJM60064 v1.00, Kenzan Recomp V1.1.0 y el parche inglés de majDima (Patch 15) aplicado.",
+        "requirements": "Windows x64, copia japonesa BLJM60064 v1.00, Kenzan Recomp v1.2.0 y el parche inglés de majDima (Patch 16) aplicado.",
         "steps": [
-          "Instala el juego y aplica el Patch 15 desde Kenzan Launcher. Deja English seleccionado.",
+          "Instala el juego y aplica el Patch 16 desde Kenzan Launcher. Deja English seleccionado.",
           "Cierra el juego y el launcher. Extrae el ZIP completo y abre Kenzan_ES_Setup.exe.",
-          "Selecciona la carpeta de Recomp y pulsa Comprobar. Si la verificación es correcta, pulsa Instalar Kenzan ES.",
-          "Abre Recomp, elige 60 o 120 FPS y deja Kenzan_ES activo en Mods."
+          "Selecciona la carpeta que contiene Kenzan Launcher.exe. Pulsa Comprobar y después Instalar / actualizar Kenzan ES. Si ya tenías el parche, usa esa misma carpeta.",
+          "Para jugar, abre Kenzan ES.exe desde la carpeta de Recomp. En el launcher oficial, deja English seleccionado, elige 60 o 120 FPS y mantén Kenzan_ES activo en Mods.",
+          "Las actualizaciones oficiales siguen disponibles. Si el launcher se reinicia al actualizar, ciérralo y vuelve a entrar con Kenzan ES.exe. El acceso reaplica la traducción si reconoce los archivos sustituidos y avisa si el motor requiere una nueva versión del parche.",
+          "Para retirar el parche, cierra Recomp y abre Kenzan_ES_Setup.exe. Selecciona la misma carpeta y pulsa Restaurar."
         ],
-        "note": "Versión preliminar. Se comprobaron la instalación y la restauración con el parche inglés fusionado o separado. La campaña completa sigue pendiente de revisión en juego."
+        "note": "Esta candidata requiere el parche inglés Patch 16 y no es compatible con Patch 15. Actualiza los diálogos y textos de combate modificados en Patch 16. La revisión visual completa sigue pendiente."
       },
       "en": {
         "features": [
           "Subtitles, dialogue, menus, maps and chapter title cards in Castilian Spanish.",
-          "Installer that verifies the English patch and can restore the previous EBOOT files."
+          "Shippori Mincho in cinematics, dialogue choices and pause menus, including Map, Equipment, Abilities and Completion List.",
+          "Installs and updates in the same Recomp folder, with backups of the official engine and EBOOT files."
         ],
-        "requirements": "Windows x64, a Japanese BLJM60064 v1.00 copy, Kenzan Recomp V1.1.0 and majDima’s English Patch 15 applied in Recomp.",
+        "requirements": "Windows x64, a Japanese BLJM60064 v1.00 copy, Kenzan Recomp v1.2.0 and majDima’s English Patch 16 applied in Recomp.",
         "steps": [
-          "Install the game and apply English Patch 15 through Kenzan Launcher. Keep English selected.",
+          "Install the game and apply English Patch 16 through Kenzan Launcher. Keep English selected.",
           "Close the game and launcher. Extract the full ZIP and run Kenzan_ES_Setup.exe.",
-          "Select the Recomp folder and click Comprobar (Check). When validation succeeds, click Instalar Kenzan ES.",
-          "Open Recomp, choose 60 or 120 FPS and keep Kenzan_ES enabled in Mods."
+          "Select the folder containing Kenzan Launcher.exe. Click Comprobar (Check), then Instalar / actualizar Kenzan ES (Install / update Kenzan ES). For an existing installation, select the same folder.",
+          "To play, open Kenzan ES.exe from the Recomp folder. In the official launcher, keep English selected, choose 60 or 120 FPS, and keep Kenzan_ES enabled under Mods.",
+          "Official updates are still available. If the launcher restarts after an update, close it and reopen through Kenzan ES.exe. The shortcut reapplies the patch if it recognises the replaced files and alerts you if the engine requires a newer translation patch.",
+          "To remove the patch, close Recomp and open Kenzan_ES_Setup.exe. Select the same folder and click Restaurar (Restore)."
         ],
-        "note": "Pre-release. Installation and restoration were checked with both merged and separate English patch layouts. Full-campaign testing in-game is still pending."
+        "note": "This pre-release requires English Patch 16 and is not compatible with Patch 15. It updates dialogue and combat text changed in Patch 16. Full visual testing remains pending."
       }
     },
     "officialCover": "https://cdn2.steamgriddb.com/thumb/3b8bd20e50aea15ded3bf5f1d36e3565.jpg",
